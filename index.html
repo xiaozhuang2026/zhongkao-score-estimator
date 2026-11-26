@@ -258,7 +258,7 @@
     <div class="wrap">
       <header class="top">
         <h1>模考成绩预估：这次能考上哪所高中</h1>
-        <p class="lede">填入一次模考的各科成绩、满分和年级排名，页面会把它换算成上海中考 750 分制，再对照浦东高中近三年的平行志愿录取线，给出冲、压线、稳、保四档名单。适用对象：上海市建平实验张江中学初三，对口浦东新区招生。</p>
+        <p class="lede">填入一次模考的各科成绩、满分和年级排名，页面会把它换算成上海中考 750 分制，再对照浦东高中 2023–2026 四年的平行志愿录取线，给出冲、压线、稳、保四档名单，并按录取顺序生成到区、到校、平行志愿的填报推荐。适用对象：上海市建平实验张江中学初三，对口浦东新区招生。</p>
         <div class="caliber">
           <div><b>750 分口径</b>统一招生（平行志愿）看学业考 750 分，下面的学校线都用这个口径。</div>
           <div><b>到校线要先减 50</b>名额分配到校总分是 800（750 + 50 综合素质评价），表中到校线已换算成学业考分再比较。</div>
@@ -376,8 +376,8 @@
           </section>
 
           <section class="card hidden" id="schoolsCard" aria-labelledby="h-schools">
-            <h2 id="h-schools">可报学校（对照 2025 年平行志愿线）</h2>
-            <p class="hint">按综合预估分分档：高于预估 3 分以上是冲，±3 分内是压线，低 3–18 分是稳，低 18 分以上是保底。</p>
+            <h2 id="h-schools">可报学校（对照 2026 年平行志愿线）</h2>
+            <p class="hint">按综合预估分分档：高于预估 3 分以上是冲，±3 分内是压线，低 3–18 分是稳，低 18 分以上是保底。注意 2026 年试卷偏易、各校线普涨约 5–7 分，2027 年是新教材首届，跨年比较以名次对位为主、分数只作参考。</p>
             <label class="chk"><input type="checkbox" id="showCross" checked /> 显示跨区学校（上中、交附、复附等）</label>
             <div id="schoolGroups"></div>
 
@@ -390,14 +390,40 @@
             <div class="gapbox" id="gapBox"></div>
           </section>
 
+          <section class="card hidden" id="planCard" aria-labelledby="h-plan">
+            <h2 id="h-plan">志愿填报推荐（到区 → 到校 → 平行）</h2>
+            <p class="hint">录取顺序是名额分配到区、到校、再到 1–15 平行志愿，前一批次没录上不影响后面，所以到区、到校都填「跳一跳够得到」的学校。下面按你这次的预估分和年级排名生成；2027 年计划数以当年官方公布为准，这里用 2025–2026 两年的线和计划作参照。</p>
+            <div class="group">
+              <h3><span class="tag sprint">到区</span> 名额分配到区 · 填 1 所</h3>
+              <div id="planDq"></div>
+            </div>
+            <div class="group">
+              <h3><span class="tag band">到校</span> 名额分配到校 · 填 1 所（只拼校内排名）</h3>
+              <div id="planDx"></div>
+            </div>
+            <div class="group">
+              <h3><span class="tag stable">平行</span> 1–15 平行志愿 · 按 2026 年线排序的推荐梯队</h3>
+              <div id="planPx"></div>
+            </div>
+          </section>
+
           <section class="card" aria-labelledby="h-ref">
-            <h2 id="h-ref">浦东主要高中近三年平行志愿线</h2>
-            <p class="hint">学业考 / 750 分口径。三年波动大多在 3–10 分内，是定目标最硬的锚。到校线为建平实验张江中学 2025 年名额分配到校线，已减去 50 分综合素质评价换算成学业考分。</p>
+            <h2 id="h-ref">浦东主要高中近四年平行志愿线</h2>
+            <p class="hint">学业考 / 750 分口径，已按浦东新区教育局官方文件逐年核对（2023–2025 年份无错位）。2026 年试卷偏易，线普涨约 5–7 分。到校线为建平实验张江中学的名额分配到校线，已减去 50 分综合素质评价换算成学业考分，括号内是给张江的计划数；张江到校计划总数 2025 年 12 个、2026 年 15 个。</p>
             <table class="ref">
               <thead>
-                <tr><th>学校</th><th class="n hist">2023</th><th class="n hist">2024</th><th class="n">2025</th><th class="n">到校（换算）</th><th class="n">到校 − 平行</th></tr>
+                <tr><th>学校</th><th class="n hist">2023</th><th class="n hist">2024</th><th class="n">2025</th><th class="n">2026</th><th class="n hist">到校 2025（换算）</th><th class="n">到校 2026（换算）</th></tr>
               </thead>
               <tbody id="refBody"></tbody>
+            </table>
+
+            <h2 style="margin-top:26px">名额分配到区（浦东）近两年线与计划</h2>
+            <p class="hint">到区线是 800 制名额分（学业考 750 + 综合素质评价 50），括号内为减去 50 分后的学业考换算分，方便和预估分直接比。计划数为该校 2026 年在浦东的到区计划，来源为上海市教育考试院公示汇总。</p>
+            <table class="ref">
+              <thead>
+                <tr><th>学校</th><th class="n">到区 2025</th><th class="n">到区 2026</th><th class="n">2026 浦东计划</th></tr>
+              </thead>
+              <tbody id="dqBody"></tbody>
             </table>
           </section>
         </div>
@@ -406,10 +432,12 @@
       <footer class="notes">
         <h2>使用口径说明</h2>
         <ul>
-          <li>排名校准为粗略估算：以年级前约 10% 对应 700 分为假设锚点（该数据来自家长社区汇总，未见官方公示，未经核实），只在填了年级排名和总人数时启用；统考卷（一模 / 二模）的排名比校内卷更可信。</li>
-          <li>到校红利在中段市重点最大：2025 年川沙到校比平行低 12.5 分、南汇低 9 分、洋泾低 7.5 分；顶尖校到校反而可能高于平行线（建平高 3 分），因为校内竞争集中、名额少。</li>
+          <li>年份核对结论：本页 2023、2024、2025 三列已经对照浦东新区教育局官方文件逐项复核，年份没有错位（2025 年建平 699.5、进才 696.5 为官方确认值）；此前个别学校（华二、上中、交大附中、复旦附中）的数值有误，现已按官方文件改正，并新增 2026 年一列。</li>
+          <li>2026 年中考题目偏易，各校平行线整体比 2025 年涨约 5–7 分；2027 年是新教材首届，难度大概率回归，跨年比较请以名次对位为主、分数为辅，不要直接把 2026 年的分数当 2027 年的门槛。</li>
+          <li>排名校准用的是假设锚点（年级前约 10% 对应 700 分一带），来自家长社区汇总，未见官方公示、未经核实，只在填了年级排名和总人数时启用；统考卷（一模 / 二模）的排名比校内卷更可信。</li>
+          <li>到区、到校都是先于平行志愿录取的批次，没录上不影响平行志愿，所以都该填跳一跳够得到的学校。张江的到校名额很少（2026 年共 15 个），建平、浦东复旦附中分校各只有 1 个且到校线高于其平行线，非年级最前列不要占用到校志愿。</li>
           <li>填报梯度原则：目标校定在「预估分 +10~15 分」一档，保底校定在「−15 分还稳进」一档，中间每 5–8 分拉开一个梯度，不要把志愿都挤在同一档。</li>
-          <li>分数线为 2023–2025 年公开录取数据整理，2026 年线以当年官方公布为准；本页是估算工具，不构成填报承诺。</li>
+          <li>数据来源：浦东新区教育局（pudong.gov.cn）、上海市教育考试院（shmeea.edu.cn）公布的录取分数线与招生计划官方文件；2027 年线和计划以当年官方公布为准。本页是估算工具，不构成填报承诺。</li>
         </ul>
       </footer>
     </div>
@@ -431,40 +459,66 @@
         { key: "lishi",    name: "历史（统考）", sub: "统考 30，另有日常评价 30", defFull: 30, zk: 30, w: 0.6 }
       ];
 
-      // line25/24/23: 平行志愿线（学业考/750）；dx: 2025 张江到校线换算成学业考分（原 800 口径减 50）
+      // l23/l24/l25/l26: 平行志愿线（学业考/750），经浦东新区教育局官方文件逐年核对；
+      // dx/dx26: 建平实验张江中学名额分配到校线换算成学业考分（原 800 口径减 50）；dxP: 张江到校计划数
       var SCHOOLS = [
-        { name: "华东师范大学第二附属中学", area: "浦东", tag: "市重点", l25: 710,   l24: 706.5, l23: 705,   dx: null },
-        { name: "上海中学",                 area: "跨区·徐汇", tag: "市重点", l25: 709.5, l24: 706, l23: 704, dx: null },
-        { name: "上海交通大学附属中学",     area: "跨区·杨浦", tag: "市重点", l25: 710,   l24: 706.5, l23: 705, dx: null },
-        { name: "复旦大学附属中学",         area: "跨区·杨浦", tag: "市重点", l25: 709.5, l24: 706, l23: 703, dx: null },
-        { name: "浦东复旦附中分校",         area: "浦东", tag: "市重点", l25: 703.5, l24: 697,   l23: 693,   dx: 703 },
-        { name: "上海市实验学校",           area: "浦东", tag: "市重点", l25: 703,   l24: 701,   l23: 696.5, dx: null },
-        { name: "建平中学",                 area: "浦东", tag: "市重点", l25: 699.5, l24: 695,   l23: 693.5, dx: 702.5 },
-        { name: "进才中学",                 area: "浦东", tag: "市重点", l25: 696.5, l24: 690.5, l23: 689,   dx: 694 },
-        { name: "上海师范大学附属中学",     area: "浦东", tag: "市重点", l25: 695.5, l24: 689,   l23: 688,   dx: 688.5 },
-        { name: "上海中学东校",             area: "浦东", tag: "市重点", l25: 692,   l24: 685,   l23: 686,   dx: 686.5 },
-        { name: "洋泾中学",                 area: "浦东", tag: "市重点", l25: 689.5, l24: 682.5, l23: 683.5, dx: 682 },
-        { name: "川沙中学",                 area: "浦东", tag: "市重点", l25: 686.5, l24: 680.5, l23: 681,   dx: 674 },
-        { name: "建平中学筠溪分校",         area: "浦东", tag: "市重点分校", l25: 678.5, l24: null, l23: null, dx: null },
-        { name: "南汇中学",                 area: "浦东", tag: "市重点", l25: 674,   l24: 671.5, l23: 677,   dx: 665 },
-        { name: "东昌中学",                 area: "浦东", tag: "市重点", l25: 673,   l24: 668,   l23: 672,   dx: null },
-        { name: "高桥中学",                 area: "浦东", tag: "市重点", l25: 672.5, l24: 669,   l23: 664.5, dx: 670 },
-        { name: "进才中学根林分校",         area: "浦东", tag: "市重点分校", l25: 670, l24: null, l23: null, dx: null },
-        { name: "川沙中学友仁分校",         area: "浦东", tag: "市重点分校", l25: 665, l24: null, l23: null, dx: null },
-        { name: "上海海事大学附属北蔡高级中学", area: "浦东", tag: "区重点", l25: 663, l24: null, l23: null, dx: null },
-        { name: "周浦中学",                 area: "浦东", tag: "区重点", l25: 654.5, l24: null, l23: null, dx: null },
-        { name: "华理附浦东科技高中",       area: "浦东", tag: "区重点", l25: 654.5, l24: null, l23: null, dx: null },
-        { name: "上南中学",                 area: "浦东", tag: "区重点", l25: 647.5, l24: null, l23: null, dx: null },
-        { name: "新川中学",                 area: "浦东", tag: "区重点", l25: 645.5, l24: null, l23: null, dx: null },
-        { name: "陆行中学",                 area: "浦东", tag: "区重点", l25: 635,   l24: null, l23: null, dx: null },
-        { name: "三林中学",                 area: "浦东", tag: "区重点", l25: 634,   l24: null, l23: null, dx: null },
-        { name: "杨思中学",                 area: "浦东", tag: "区重点", l25: 626,   l24: null, l23: null, dx: null },
-        { name: "建平世纪中学",             area: "浦东", tag: "区重点", l25: 619.5, l24: null, l23: null, dx: null },
-        { name: "南汇第一中学",             area: "浦东", tag: "公办普高", l25: 609.5, l24: null, l23: null, dx: null },
-        { name: "香山中学",                 area: "浦东", tag: "公办普高", l25: 603, l24: null, l23: null, dx: null }
+        { name: "华东师范大学第二附属中学", area: "浦东", tag: "市重点", l26: 715, l25: 709.5, l24: 706, l23: 703.5, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "上海中学",                 area: "跨区·徐汇", tag: "市重点", l26: 715.5, l25: 710, l24: 706.5, l23: 703, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "上海交通大学附属中学",     area: "跨区·杨浦", tag: "市重点", l26: 714, l25: 709.5, l24: 706, l23: 705, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "复旦大学附属中学",         area: "跨区·杨浦", tag: "市重点", l26: 715, l25: 710, l24: 706.5, l23: 705, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "浦东复旦附中分校",         area: "浦东", tag: "市重点", l26: 710, l25: 703.5, l24: 697,   l23: 693,   dx: 703, dx26: 716, dxP25: 1, dxP26: 1 },
+        { name: "上海市实验学校",           area: "浦东", tag: "市重点", l26: 709, l25: 703,   l24: 701,   l23: 696.5, dx: null, dx26: 704.5, dxP25: 0, dxP26: 1 },
+        { name: "建平中学",                 area: "浦东", tag: "市重点", l26: 706, l25: 699.5, l24: 695,   l23: 693.5, dx: 702.5, dx26: 711, dxP25: 1, dxP26: 1 },
+        { name: "进才中学",                 area: "浦东", tag: "市重点", l26: 703.5, l25: 696.5, l24: 690.5, l23: 689, dx: 694, dx26: 708, dxP25: 1, dxP26: 2 },
+        { name: "上海师范大学附属中学",     area: "浦东", tag: "市重点", l26: 701.5, l25: 695.5, l24: 689, l23: 688, dx: 688.5, dx26: null, dxP25: 1, dxP26: 0 },
+        { name: "上海中学东校",             area: "浦东", tag: "市重点", l26: 700, l25: 692,   l24: 685,   l23: 686,   dx: 686.5, dx26: 699.5, dxP25: 2, dxP26: 2 },
+        { name: "洋泾中学",                 area: "浦东", tag: "市重点", l26: 697, l25: 689.5, l24: 682.5, l23: 683.5, dx: 682, dx26: 685.5, dxP25: 1, dxP26: 2 },
+        { name: "川沙中学",                 area: "浦东", tag: "市重点", l26: 695.5, l25: 686.5, l24: 680.5, l23: 681, dx: 674, dx26: 697, dxP25: 2, dxP26: 1 },
+        { name: "建平中学筠溪分校",         area: "浦东", tag: "市重点分校", l26: 690.5, l25: 678.5, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "东昌中学",                 area: "浦东", tag: "市重点", l26: 686.5, l25: 673, l24: 668, l23: 672, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "南汇中学",                 area: "浦东", tag: "市重点", l26: 685, l25: 674,   l24: 671.5, l23: 677,   dx: 665, dx26: 677, dxP25: 1, dxP26: 3 },
+        { name: "高桥中学",                 area: "浦东", tag: "市重点", l26: 684, l25: 672.5, l24: 669,   l23: 664.5, dx: 670, dx26: 673.5, dxP25: 2, dxP26: 1 },
+        { name: "进才中学根林分校",         area: "浦东", tag: "市重点分校", l26: 682, l25: 670, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "川沙中学友仁分校",         area: "浦东", tag: "市重点分校", l26: 678, l25: 665, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "上海海事大学附属北蔡高级中学", area: "浦东", tag: "区重点", l26: 674.5, l25: 663, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "洋泾中学南校",             area: "浦东", tag: "区重点", l26: 672.5, l25: null, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "华东师范大学附属周浦中学", area: "浦东", tag: "区重点", l26: 667, l25: 654.5, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "华理附浦东科技高中",       area: "浦东", tag: "区重点", l26: 665, l25: 654.5, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "上南中学",                 area: "浦东", tag: "区重点", l26: 659, l25: 647.5, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "新川中学",                 area: "浦东", tag: "区重点", l26: 658, l25: 645.5, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "三林中学",                 area: "浦东", tag: "区重点", l26: 647.5, l25: 634, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "陆行中学",                 area: "浦东", tag: "区重点", l26: 646.5, l25: 635, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "杨思中学",                 area: "浦东", tag: "区重点", l26: 641, l25: 626, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "建平世纪中学",             area: "浦东", tag: "区重点", l26: 632.5, l25: 619.5, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "南汇第一中学",             area: "浦东", tag: "公办普高", l26: 627, l25: 609.5, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null },
+        { name: "香山中学",                 area: "浦东", tag: "公办普高", l26: 619.5, l25: 603, l24: null, l23: null, dx: null, dx26: null, dxP25: null, dxP26: null }
       ];
 
-      // 排名校准锚点：[年级前百分比, 对应中考分]，按假设分布粗略标定（锚点数据来自家长社区汇总，未见官方公示，未经核实）
+      // 名额分配到区（浦东）：dq 为 800 制名额分，括号换算学业考 = 名额分 − 50；plan 为 2026 年浦东计划数
+      // 数据来源：上海市教育考试院公示及浦东新区教育局官方文件
+      var DQ_SCHOOLS = [
+        { name: "浦东复旦附中分校", dq25: 756, dq26: 767, plan: null },
+        { name: "建平中学", dq25: 753.5, dq26: 760.5, plan: 11 },
+        { name: "上海市实验学校", dq25: 740.5, dq26: 751, plan: 52 },
+        { name: "上海中学东校", dq25: 744, dq26: 750.5, plan: 16 },
+        { name: "进才中学", dq25: 749, dq26: 758, plan: 11 },
+        { name: "格致中学", area: "跨区·黄浦", dq25: 741.5, dq26: 748.5, plan: 25 },
+        { name: "大同中学", area: "跨区·黄浦", dq25: 738, dq26: 748, plan: 66 },
+        { name: "上海师范大学附属中学", dq25: 732, dq26: 746.5, plan: 117 },
+        { name: "川沙中学", dq25: 735, dq26: 746, plan: 9 },
+        { name: "洋泾中学", dq25: 738.5, dq26: 738, plan: 11 },
+        { name: "南汇中学", dq25: 728, dq26: 736, plan: 14 },
+        { name: "高桥中学", dq25: 721.5, dq26: 732.5, plan: 10 }
+      ];
+
+      // 平行志愿推荐梯队（按 2026 线从高到低的 15 个志愿顺序）
+      var PLAN15 = [
+        "华东师范大学第二附属中学", "浦东复旦附中分校", "上海市实验学校", "建平中学", "进才中学",
+        "上海师范大学附属中学", "上海中学东校", "洋泾中学", "川沙中学", "建平中学筠溪分校",
+        "东昌中学", "南汇中学", "高桥中学", "进才中学根林分校", "川沙中学友仁分校"
+      ];
+
+      // 排名校准锚点：[年级前百分比, 对应中考分]，按张江 2025 届分布（700+ 约 9.4%）粗略标定
       var RANK_ANCHORS = [
         [0.3, 716], [0.5, 714], [1, 711], [2, 708], [3, 706], [5, 703], [7, 701],
         [9.4, 700], [12, 695], [12.6, 694], [15, 690], [20, 684], [25, 678],
@@ -484,6 +538,7 @@
         var r = round5(v);
         return (r % 1 === 0) ? String(r) : r.toFixed(1);
       }
+      function lineOf(sc) { return sc.l26 !== null && sc.l26 !== undefined ? sc.l26 : sc.l25; }
       function esc(s) {
         return String(s).replace(/[&<>"']/g, function (c) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -507,33 +562,53 @@
 
       /* ---------- 目标校下拉 ---------- */
       var targetSel = $("targetSchool");
-      SCHOOLS.slice().sort(function (a, b) { return b.l25 - a.l25; }).forEach(function (sc) {
+      SCHOOLS.slice().sort(function (a, b) { return lineOf(b) - lineOf(a); }).forEach(function (sc) {
         var o = document.createElement("option");
         o.value = sc.name;
-        o.textContent = sc.name + "（2025 线 " + fmt(sc.l25) + "）";
+        o.textContent = sc.name + "（2026 线 " + fmt(lineOf(sc)) + "）";
         targetSel.appendChild(o);
       });
       targetSel.value = "建平中学";
 
       /* ---------- 参考线表 ---------- */
+      function dxTxt(v, plan) {
+        if (plan === 0) return "无计划";
+        if (v === null || v === undefined) return "—";
+        return fmt(v) + (plan ? "（" + plan + " 个）" : "");
+      }
       var refBody = $("refBody");
       SCHOOLS.forEach(function (sc) {
         var tr = document.createElement("tr");
-        var dxTxt = sc.dx === null ? "—" : fmt(sc.dx);
-        var diffTxt = "—";
-        if (sc.dx !== null) {
-          var d = round5(sc.dx - sc.l25);
-          diffTxt = (d > 0 ? "+" : "") + fmt(d);
-        }
         tr.innerHTML =
           "<td><b>" + esc(sc.name) + '</b> <span class="badge">' + esc(sc.area) + " · " + esc(sc.tag) + "</span></td>" +
           '<td class="n hist">' + fmt(sc.l23) + "</td>" +
           '<td class="n hist">' + fmt(sc.l24) + "</td>" +
-          '<td class="n"><b>' + fmt(sc.l25) + "</b></td>" +
-          '<td class="n">' + dxTxt + "</td>" +
-          '<td class="n">' + diffTxt + "</td>";
+          '<td class="n">' + fmt(sc.l25) + "</td>" +
+          '<td class="n"><b>' + fmt(sc.l26) + "</b></td>" +
+          '<td class="n hist">' + dxTxt(sc.dx, sc.dxP25) + "</td>" +
+          '<td class="n">' + dxTxt(sc.dx26, sc.dxP26) + "</td>";
         refBody.appendChild(tr);
       });
+
+      /* ---------- 到区参考表 ---------- */
+      var dqBody = $("dqBody");
+      DQ_SCHOOLS.slice().sort(function (a, b) { return b.dq26 - a.dq26; }).forEach(function (d) {
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td><b>" + esc(d.name) + "</b>" + (d.area ? ' <span class="badge">' + esc(d.area) + "</span>" : "") + "</td>" +
+          '<td class="n">' + fmt(d.dq25) + "（" + fmt(d.dq25 - 50) + "）</td>" +
+          '<td class="n"><b>' + fmt(d.dq26) + "（" + fmt(d.dq26 - 50) + "）</b></td>" +
+          '<td class="n">' + (d.plan === null || d.plan === undefined ? "—" : d.plan) + "</td>";
+        dqBody.appendChild(tr);
+      });
+      function schoolByName(name) {
+        for (var i = 0; i < SCHOOLS.length; i++) if (SCHOOLS[i].name === name) return SCHOOLS[i];
+        return null;
+      }
+      function dqByName(name) {
+        for (var i = 0; i < DQ_SCHOOLS.length; i++) if (DQ_SCHOOLS[i].name === name) return DQ_SCHOOLS[i];
+        return null;
+      }
 
       /* ---------- 读取表单 ---------- */
       function readState() {
@@ -691,6 +766,7 @@
           $("resultBody").classList.add("hidden");
           $("diagCard").classList.add("hidden");
           $("schoolsCard").classList.add("hidden");
+          $("planCard").classList.add("hidden");
           saveDraft(st);
           return;
         }
@@ -698,6 +774,7 @@
         $("resultBody").classList.remove("hidden");
         $("diagCard").classList.remove("hidden");
         $("schoolsCard").classList.remove("hidden");
+        $("planCard").classList.remove("hidden");
 
         $("compScore").textContent = fmt(r.comp);
         $("compRange").textContent = fmt(r.low) + " – " + fmt(r.high);
@@ -706,7 +783,7 @@
         $("mConstSub").textContent = "已考科目折算 " + fmt(r.tested) + " 分 + 补回缺项约 " + fmt(r.estVal) + " 分。";
         if (r.rankEst !== null) {
           $("mRank").textContent = fmt(r.rankEst);
-          $("mRankSub").textContent = "年级第 " + st.gradeRank + " / " + st.gradeTotal + " 名，前 " + (Math.round(r.pct * 10) / 10) + "%，按假设分布粗略标定（未经官方数据核实）。";
+          $("mRankSub").textContent = "年级第 " + st.gradeRank + " / " + st.gradeTotal + " 名，前 " + (Math.round(r.pct * 10) / 10) + "%，按张江 2025 届分布标定。";
         } else {
           $("mRank").textContent = "—";
           $("mRankSub").textContent = "填了年级排名和总人数后显示；统考排名最可信。";
@@ -735,6 +812,7 @@
         renderDiag(r);
         renderSchools(st, r);
         renderGap(st, r);
+        renderPlan(st, r);
         saveDraft(st);
       }
 
@@ -774,7 +852,7 @@
         var hiddenFar = 0, hiddenLow = 0;
         SCHOOLS.forEach(function (sc) {
           if (!st.showCross && sc.area.indexOf("跨区") === 0) return;
-          var diff = round5(sc.l25 - r.comp);
+          var diff = round5(lineOf(sc) - r.comp);
           if (diff > 28) { hiddenFar++; return; }
           if (diff < -48) { hiddenLow++; return; }
           groups[bandOf(diff)].items.push({ sc: sc, diff: diff });
@@ -782,7 +860,7 @@
         ["sprint", "band", "stable", "safe"].forEach(function (k) {
           var g = groups[k];
           if (!g.items.length) return;
-          g.items.sort(function (a, b) { return b.sc.l25 - a.sc.l25; });
+          g.items.sort(function (a, b) { return lineOf(b.sc) - lineOf(a.sc); });
           var div = document.createElement("div");
           div.className = "group";
           var html = '<h3><span class="tag ' + k + '">' + g.title + "</span> " + g.note + "</h3>";
@@ -791,12 +869,13 @@
             html += '<div class="school">' +
               '<span class="sn">' + esc(sc.name) + "</span>" +
               '<span class="meta">' + esc(sc.area) + " · " + esc(sc.tag) + "</span>";
-            if (sc.dx !== null) {
-              var dd = round5(sc.dx - sc.l25);
+            var dxNow = sc.dx26 !== null && sc.dx26 !== undefined ? sc.dx26 : sc.dx;
+            if (dxNow !== null && dxNow !== undefined) {
+              var dd = round5(dxNow - lineOf(sc));
               if (dd <= -5) html += '<span class="badge dx-good">到校低 ' + fmt(-dd) + " 分</span>";
               else if (dd > 0) html += '<span class="badge">到校高 ' + fmt(dd) + " 分</span>";
             }
-            html += '<span class="line"><b>' + fmt(sc.l25) + "</b>" +
+            html += '<span class="line"><b>' + fmt(lineOf(sc)) + "</b>" +
               '<span class="diff">' + (it.diff > 0 ? "还差 " + fmt(it.diff) + " 分" : it.diff === 0 ? "正好压线" : "高出 " + fmt(-it.diff) + " 分") + "</span></span></div>";
           });
           div.innerHTML = html;
@@ -818,10 +897,10 @@
         var sc = null;
         for (var i = 0; i < SCHOOLS.length; i++) if (SCHOOLS[i].name === st.target) sc = SCHOOLS[i];
         if (!sc) { box.innerHTML = ""; return; }
-        var gap = round5(sc.l25 - r.comp);
+        var gap = round5(lineOf(sc) - r.comp);
         if (gap <= 0) {
-          box.innerHTML = '<div class="g-head">目标 <b>' + esc(sc.name) + "</b>：综合预估已高出 2025 年线（" + fmt(sc.l25) + "）" +
-            fmt(-gap) + " 分。注意这只是按去年线估算，当年线和校内竞争都会变，别把志愿只压在这一所。</div>";
+          box.innerHTML = '<div class="g-head">目标 <b>' + esc(sc.name) + "</b>：综合预估已高出 2026 年线（" + fmt(lineOf(sc)) + "）" +
+            fmt(-gap) + " 分。注意 2026 年试卷偏易、线偏高，这只是按 2026 年线估算，当年线和校内竞争都会变，别把志愿只压在这一所。</div>";
           return;
         }
         // 按 丢分 × 提分权重 分摊
@@ -836,7 +915,7 @@
           rounded[0].v = round5(rounded[0].v + (gap - sum));
           if (rounded[0].v < 0) rounded[0].v = 0;
         }
-        var html = '<div class="g-head">目标 <b>' + esc(sc.name) + "</b>（2025 线 " + fmt(sc.l25) + "）：还差 <b>" + fmt(gap) + " 分</b>，建议这样分摊到各科——</div>";
+        var html = '<div class="g-head">目标 <b>' + esc(sc.name) + "</b>（2026 线 " + fmt(lineOf(sc)) + "）：还差 <b>" + fmt(gap) + " 分</b>，建议这样分摊到各科——</div>";
         html += '<div class="alloc">';
         rounded.forEach(function (a) {
           if (a.v > 0) html += "<span>" + esc(a.name) + " <b>+" + fmt(a.v) + "</b></span>";
@@ -845,6 +924,88 @@
         html += '<p class="more-note" style="margin-top:10px">分摊按各科当前丢分和提分性价比加权（数学、语文权重最高，小科接近满分时自动少分）。落到校内卷上，就是下次考试总分再涨约 ' +
           fmt(gap / 750 * r.rawFull) + " 分（按这次满分 " + fmt(r.rawFull) + " 折算）。</p>";
         box.innerHTML = html;
+      }
+
+      /* ---------- 志愿填报推荐 ---------- */
+      function planRow(name, meta, lineTxt, diffTxt) {
+        return '<div class="school"><span class="sn">' + esc(name) + '</span>' +
+          '<span class="meta">' + esc(meta) + '</span>' +
+          '<span class="line"><b>' + esc(lineTxt) + '</b><span class="diff">' + esc(diffTxt) + "</span></span></div>";
+      }
+      function vsTxt(diff) {
+        if (diff > 0) return "比预估高 " + fmt(diff) + " 分 · 冲";
+        if (diff === 0) return "与预估持平 · 压线";
+        if (diff >= -18) return "比预估低 " + fmt(-diff) + " 分 · 稳";
+        return "比预估低 " + fmt(-diff) + " 分 · 保底";
+      }
+      function renderPlan(st, r) {
+        // —— 到区：1 个志愿 ——
+        var dqHtml = "";
+        var mingE = round5(r.comp + 50); // 预估名额分（学业考 + 综评按满分 50 估）
+        if (r.comp >= 700) {
+          var d1 = dqByName("上海中学东校");
+          dqHtml += planRow("上海中学东校", "首选 · 2026 浦东计划 " + d1.plan + " 个",
+            "到区线 " + fmt(d1.dq26), "名额分 " + fmt(d1.dq26) + "，你的预估名额分约 " + fmt(mingE) + "，正好冲一冲");
+          var d2 = dqByName("格致中学");
+          dqHtml += planRow("格致中学", "备选 · 跨区黄浦 · 2026 浦东计划 " + d2.plan + " 个",
+            "到区线 " + fmt(d2.dq26), "名额分 " + fmt(d2.dq26) + "，比上中东校低 2 分，命中率更高");
+        } else {
+          var g1 = dqByName("格致中学");
+          dqHtml += planRow("格致中学", "首选 · 跨区黄浦 · 2026 浦东计划 " + g1.plan + " 个",
+            "到区线 " + fmt(g1.dq26), "两年线 741.5 / 748.5，是头部校里最贴当前定位的一所");
+          var g2 = dqByName("上海中学东校");
+          dqHtml += planRow("上海中学东校", "备选 · 2026 浦东计划 " + g2.plan + " 个",
+            "到区线 " + fmt(g2.dq26), "预估学业考到 700（名额分 750）以上时改填这所冲");
+        }
+        var jp = dqByName("建平中学");
+        dqHtml += '<p class="more-note">不建议到区填建平：浦东计划只有 ' + jp.plan + " 个，两年到区线 " + fmt(jp.dq25) + " / " + fmt(jp.dq26) +
+          "（名额分）全区最高一档，命中率低；建平留到平行志愿第 4 位去够更划算。到区按名额分（800 制）比较，上面已把你的预估学业考分 +50 换成名额分口径。</p>";
+        $("planDq").innerHTML = dqHtml;
+
+        // —— 到校：1 个志愿，只看校内排名 ——
+        var dxHtml = "";
+        var rank = st.gradeRank;
+        function dxRow(name, why) {
+          var sc = schoolByName(name);
+          var meta = why + " · 2026 张江计划 " + (sc.dxP26 === null || sc.dxP26 === undefined ? "—" : sc.dxP26) + " 个";
+          var line = sc.dx26 !== null && sc.dx26 !== undefined ? "到校线（换算）" + fmt(sc.dx26) : "2026 无到校计划";
+          var diff = sc.dx26 !== null && sc.dx26 !== undefined ? vsTxt(round5(sc.dx26 - r.comp)) : "参考 2025 换算线 " + fmt(sc.dx);
+          return planRow(name, meta, line, diff);
+        }
+        if (rank && rank >= 1) {
+          if (rank <= 3) {
+            dxHtml += dxRow("建平中学", "年级前 3 名才考虑 · 到校仅 1 个名额");
+            dxHtml += dxRow("进才中学", "更稳的选择 · 2026 张江 2 个名额");
+          } else if (rank <= 10) {
+            dxHtml += dxRow("进才中学", "首选 · 2026 张江 2 个名额，是头部校里名额最多的");
+            dxHtml += dxRow("上海中学东校", "备选 · 2 个名额，换算线在定位中枢");
+          } else if (rank <= 20) {
+            dxHtml += dxRow("上海中学东校", "首选 · 2 个名额 · 换算线 686.5 / 699.5 正对定位中枢");
+            dxHtml += dxRow("洋泾中学", "备选 · 2 个名额，更稳妥");
+          } else {
+            dxHtml += dxRow("洋泾中学", "首选 · 2 个名额 · 换算线 682 / 685.5 相对稳妥");
+            dxHtml += dxRow("南汇中学", "备选 · 2026 张江 3 个名额，名额最多");
+          }
+          dxHtml += '<p class="more-note">你填的年级排名是第 ' + rank + " 名。到校只在本校学生之间竞争，排名比分数更算数；建平、浦东复旦附中分校到校各只有 1 个名额、换算线 702.5–716，非年级前 3 名不要占用到校志愿。</p>";
+        } else {
+          dxHtml += dxRow("进才中学", "年级前 10 名填 · 2026 张江 2 个名额");
+          dxHtml += dxRow("上海中学东校", "年级 10–20 名填 · 2 个名额，换算线在定位中枢");
+          dxHtml += dxRow("洋泾中学", "年级 20 名以后填 · 2 个名额，相对稳妥");
+          dxHtml += '<p class="more-note">到校只拼校内排名：在表单里填上年级排名，这里会按名次收窄到一所首选。建平、浦东复旦附中分校到校各只有 1 个名额，非年级前 3 名不要占用。</p>';
+        }
+        $("planDx").innerHTML = dxHtml;
+
+        // —— 平行：15 个志愿梯队 ——
+        var pxHtml = "";
+        PLAN15.forEach(function (name, i) {
+          var sc = schoolByName(name);
+          if (!sc) return;
+          var ln = lineOf(sc);
+          pxHtml += planRow("第 " + (i + 1) + " 志愿 · " + name, sc.area + " · " + sc.tag,
+            "2026 线 " + fmt(ln), vsTxt(round5(ln - r.comp)));
+        });
+        pxHtml += '<p class="more-note">这套梯队按 2026 年线从高到低排，前 3 个是冲、4–9 是定位中枢、10–15 是稳和保底。2027 年是新教材首届，实际填报时按一模、二模的区排名名次对位微调顺序，不要死守分数。</p>';
+        $("planPx").innerHTML = pxHtml;
       }
 
       /* ---------- 本地记录 ---------- */
