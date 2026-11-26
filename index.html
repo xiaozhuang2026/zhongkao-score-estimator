@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>中考模考成绩预估学校（静态版）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f5f2;
+        --surface: #ffffff;
+        --surface-2: #eef2ee;
+        --ink: #1d2a24;
+        --ink-soft: #43554c;
+        --muted: #71827a;
+        --line: #d8e0da;
+        --accent: #0e6b4f;
+        --accent-ink: #ffffff;
+        --accent-soft: #e2f0e9;
+        --amber: #a35b06;
+        --amber-soft: #faf0dd;
+        --red: #b23a1e;
+        --red-soft: #fbeae4;
+        --blue: #2b5ea7;
+        --blue-soft: #e6eefb;
+        --shadow: 0 1px 2px rgba(20, 40, 30, .05), 0 8px 24px -18px rgba(20, 40, 30, .35);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #11161a;
+          --surface: #1a2126;
+          --surface-2: #212b31;
+          --ink: #e9efec;
+          --ink-soft: #c2cec7;
+          --muted: #8fa198;
+          --line: #33413b;
+          --accent: #35b183;
+          --accent-ink: #0c1712;
+          --accent-soft: #17362b;
+          --amber: #e0a458;
+          --amber-soft: #3a2d16;
+          --red: #ef8a6d;
+          --red-soft: #3d211a;
+          --blue: #84aede;
+          --blue-soft: #1d2c42;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      button, select, input { font: inherit; color: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"]) { min-height: 2.25rem; }
+      label.chk { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; cursor: pointer; }
+      input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex: none; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 56px; }
+
+      header.top {
+        padding: 30px 0 6px;
+      }
+      header.top h1 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 900;
+        font-size: clamp(24px, 4.6vw, 36px);
+        line-height: 1.25;
+        margin: 0 0 8px;
+        letter-spacing: .01em;
+      }
+      header.top p.lede { margin: 0; color: var(--ink-soft); max-width: 46em; }
+      .caliber {
+        margin-top: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 14px 18px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px 22px;
+      }
+      .caliber div { font-size: 13.5px; color: var(--ink-soft); }
+      .caliber b { color: var(--ink); display: block; font-size: 14.5px; margin-bottom: 2px; }
+
+      .layout { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .caliber { grid-template-columns: 1fr; } }
+
+      section.card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        margin-bottom: 18px;
+      }
+      section.card > h2 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: 19px; font-weight: 900; margin: 0 0 4px;
+      }
+      section.card > p.hint { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+      .stack { display: flex; flex-direction: column; }
+
+      .field { margin-bottom: 12px; }
+      .field label.lab { display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+      .field input[type="text"], .field input[type="number"], .field select,
+      .mini input[type="number"] {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 7px 10px;
+      }
+      .field input:focus, .field select:focus, .mini input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+      .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 480px) { .row3 { grid-template-columns: 1fr 1fr; } }
+
+      .subj-head, .subj-row {
+        display: grid;
+        grid-template-columns: 2rem minmax(86px, 1.3fr) 1fr 1fr 3.4rem;
+        gap: 8px; align-items: center;
+      }
+      .subj-head { font-size: 12px; color: var(--muted); padding: 2px 0 6px; }
+      .subj-row { padding: 5px 0; border-top: 1px dashed var(--line); }
+      .subj-row .sname { font-weight: 700; font-size: 14px; }
+      .subj-row .sname small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+      .subj-row input[type="number"] {
+        width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; background: var(--surface);
+      }
+      .subj-row input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+      .subj-row .rate { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: 13.5px; }
+      .subj-row.off { opacity: .42; }
+      .subj-row.off input { pointer-events: none; }
+
+      .assume { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+      .assume h3 { margin: 0 0 2px; font-size: 14.5px; }
+      .assume p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+      .assume .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+      @media (max-width: 480px) { .assume .grid { grid-template-columns: 1fr; } }
+      .mini { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+      .mini span { flex: 1; }
+      .mini input[type="number"] { width: 76px; flex: none; }
+      .mini em { font-style: normal; color: var(--muted); font-size: 12px; flex: none; }
+
+      .btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      button.btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 10px;
+        padding: 8px 16px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      button.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      button.btn:active { transform: translateY(1px); }
+      button.btn.small { padding: 4px 12px; font-size: 13px; }
+      button.btn.danger { color: var(--red); }
+
+      .empty-note {
+        border: 1.5px dashed var(--line);
+        border-radius: 10px;
+        padding: 22px 16px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      .big-score { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+      .big-score .num {
+        font-family: "Noto Serif SC", serif; font-weight: 900;
+        font-size: clamp(40px, 8vw, 56px); line-height: 1; color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .big-score .unit { font-size: 16px; color: var(--ink-soft); }
+      .big-score .range { margin-left: auto; text-align: right; color: var(--ink-soft); font-size: 13.5px; }
+      .big-score .range b { color: var(--ink); font-size: 16px; }
+
+      .methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+      @media (max-width: 640px) { .methods { grid-template-columns: 1fr; } }
+      .method { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; }
+      .method h3 { margin: 0 0 2px; font-size: 13.5px; color: var(--ink-soft); }
+      .method .v { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .method p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+      details.breakdown { margin-top: 12px; }
+      details.breakdown summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: 6px 0; }
+      details.breakdown table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      details.breakdown td, details.breakdown th { padding: 5px 6px; border-top: 1px solid var(--line); text-align: left; }
+      details.breakdown td.n, details.breakdown th.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+      .diag-row { display: grid; grid-template-columns: 5.2rem 1fr 5.6rem; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px dashed var(--line); }
+      .diag-row:first-of-type { border-top: none; }
+      .diag-row .dn { font-weight: 700; font-size: 14px; }
+      .diag-row .bar { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+      .diag-row .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+      .diag-row .bar i.low { background: var(--red); }
+      .diag-row .bar i.mid { background: var(--amber); }
+      .diag-row .dl { text-align: right; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .diag-row .dl b { color: var(--red); }
+
+      .gapbox { background: var(--amber-soft); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+      .gapbox .g-head { font-size: 15px; }
+      .gapbox .g-head b { font-size: 19px; }
+      .alloc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .alloc span { background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: 13.5px; }
+      .alloc span b { color: var(--red); }
+
+      .group { margin-top: 16px; }
+      .group > h3 { margin: 0 0 8px; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
+      .group > h3 .tag { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 10px; }
+      .tag.sprint { background: var(--red-soft); color: var(--red); }
+      .tag.band { background: var(--amber-soft); color: var(--amber); }
+      .tag.stable { background: var(--accent-soft); color: var(--accent); }
+      .tag.safe { background: var(--blue-soft); color: var(--blue); }
+      .school {
+        display: flex; align-items: baseline; gap: 10px;
+        padding: 9px 2px; border-top: 1px solid var(--line);
+      }
+      .school .sn { font-weight: 700; }
+      .school .meta { color: var(--muted); font-size: 12.5px; }
+      .school .line { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .school .line b { font-size: 17px; }
+      .school .line .diff { display: block; font-size: 12px; color: var(--muted); }
+      .badge { font-size: 11px; border: 1px solid var(--line); color: var(--ink-soft); border-radius: 99px; padding: 0 7px; white-space: nowrap; }
+      .badge.dx-good { border-color: var(--accent); color: var(--accent); }
+      .more-note { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+
+      table.ref { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      table.ref th, table.ref td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: left; }
+      table.ref th { color: var(--ink-soft); font-size: 12.5px; border-top: none; }
+      table.ref td.n, table.ref th.n { text-align: right; font-variant-numeric: tabular-nums; }
+      @media (max-width: 640px) { table.ref .hist { display: none; } }
+
+      .rec { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+      .rec .rn { font-weight: 700; }
+      .rec .rm { color: var(--muted); font-size: 12.5px; }
+      .rec .acts { margin-left: auto; display: flex; gap: 8px; }
+      .local-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+      footer.notes { color: var(--muted); font-size: 13px; margin-top: 4px; }
+      footer.notes h2 { font-family: "Noto Serif SC", serif; color: var(--ink); font-size: 17px; margin: 0 0 6px; }
+      footer.notes ul { margin: 6px 0; padding-left: 1.2em; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1>模考成绩预估：这次能考上哪所高中</h1>
+        <p class="lede">填入一次模考的各科成绩、满分和年级排名，页面会把它换算成上海中考 750 分制，再对照浦东高中近三年的平行志愿录取线，给出冲、压线、稳、保四档名单。适用对象：上海市建平实验张江中学初三，对口浦东新区招生。</p>
+        <div class="caliber">
+          <div><b>750 分口径</b>统一招生（平行志愿）看学业考 750 分，下面的学校线都用这个口径。</div>
+          <div><b>到校线要先减 50</b>名额分配到校总分是 800（750 + 50 综合素质评价），表中到校线已换算成学业考分再比较。</div>
+          <div><b>排名比裸分可靠</b>校内卷难度和中考不同，年级排名会按张江往届分布再校准一次，两个信号一起看。</div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <div class="stack">
+          <section class="card" aria-labelledby="h-form">
+            <h2 id="h-form">录入这次成绩</h2>
+            <p class="hint">没考的科目取消勾选即可；满分按这次试卷的实际满分填，默认是常见口径。</p>
+            <div class="row2">
+              <div class="field">
+                <label class="lab" for="examName">考试名称</label>
+                <input type="text" id="examName" placeholder="例：初三上学期期中" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="lab" for="examType">试卷来源</label>
+                <select id="examType">
+                  <option value="school">学校自命题</option>
+                  <option value="district">浦东统考（一模 / 二模）</option>
+                  <option value="other">其他</option>
+                </select>
+              </div>
+            </div>
+            <div class="row3">
+              <div class="field">
+                <label class="lab" for="classRank">班级排名</label>
+                <input type="number" id="classRank" min="1" inputmode="numeric" placeholder="选填" />
+              </div>
+              <div class="field">
+                <label class="lab" for="gradeRank">年级排名</label>
+                <input type="number" id="gradeRank" min="1" inputmode="numeric" placeholder="例：34" />
+              </div>
+              <div class="field">
+                <label class="lab" for="gradeTotal">年级总人数</label>
+                <input type="number" id="gradeTotal" min="1" inputmode="numeric" placeholder="例：270" />
+              </div>
+            </div>
+
+            <div class="subj-head" aria-hidden="true">
+              <span></span><span>科目</span><span>得分</span><span>满分</span><span style="text-align:right">得分率</span>
+            </div>
+            <div id="subjList"></div>
+
+            <div class="assume">
+              <h3>补分假设（中考有、模考没考的部分）</h3>
+              <p>换算时按中考真实构成补回这些分。道法 / 历史日常评价留空时，按对应统考得分率估算。</p>
+              <div class="grid">
+                <label class="mini"><span>体育</span><input type="number" id="as-tiyu" step="0.5" min="0" max="30" value="28.5" /><em>/ 30</em></label>
+                <label class="mini"><span>英语听说</span><input type="number" id="as-tingshuo" step="0.5" min="0" max="10" value="9" /><em>/ 10</em></label>
+                <label class="mini"><span>理化实验操作</span><input type="number" id="as-shiyan" step="0.5" min="0" max="15" value="14.5" /><em>/ 15</em></label>
+                <label class="mini"><span>道法日常评价</span><input type="number" id="as-daofaDaily" step="0.5" min="0" max="30" placeholder="自动" /><em>/ 30</em></label>
+                <label class="mini"><span>历史日常评价</span><input type="number" id="as-lishiDaily" step="0.5" min="0" max="30" placeholder="自动" /><em>/ 30</em></label>
+              </div>
+            </div>
+
+            <div class="btnrow">
+              <button type="button" class="btn primary" id="btnSave">保存这条记录</button>
+              <button type="button" class="btn" id="btnClear">清空表单</button>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-records">
+            <h2 id="h-records">已保存的记录</h2>
+            <p class="hint">一模、二模各存一条，方便对比定位变化。</p>
+            <div id="recList"></div>
+            <p class="local-note">这是静态版：记录只保存在这台设备的浏览器里，刷新不丢，但换设备或换浏览器看不到，清理浏览器数据也会清掉。</p>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="card" aria-labelledby="h-result">
+            <h2 id="h-result">换算结果</h2>
+            <div id="resultEmpty" class="empty-note">在左边填入至少一科成绩，这里会算出预估中考分和可报学校。</div>
+            <div id="resultBody" class="hidden">
+              <div class="big-score">
+                <span class="num" id="compScore">—</span>
+                <span class="unit">综合预估（750 分制）</span>
+                <span class="range">可能区间<br /><b id="compRange">—</b></span>
+              </div>
+              <div class="methods">
+                <div class="method">
+                  <h3>按比例换算</h3>
+                  <div class="v" id="mProp">—</div>
+                  <p>总分 ÷ 满分 × 750。卷子越难，这个数越低估。</p>
+                </div>
+                <div class="method">
+                  <h3>按中考构成补回缺项</h3>
+                  <div class="v" id="mConst">—</div>
+                  <p id="mConstSub">把听说、实验、日常评价、体育按假设补回。</p>
+                </div>
+                <div class="method">
+                  <h3>按年级排名校准</h3>
+                  <div class="v" id="mRank">—</div>
+                  <p id="mRankSub">填了年级排名和总人数后显示。</p>
+                </div>
+              </div>
+              <details class="breakdown">
+                <summary>查看换算明细</summary>
+                <table>
+                  <thead><tr><th>构成</th><th class="n">折算分</th><th class="n">满分</th></tr></thead>
+                  <tbody id="breakdownBody"></tbody>
+                </table>
+                <p class="more-note" id="scenarioNote"></p>
+              </details>
+            </div>
+          </section>
+
+          <section class="card hidden" id="diagCard" aria-labelledby="h-diag">
+            <h2 id="h-diag">各科丢分诊断</h2>
+            <p class="hint">按中考口径折算后的丢分排序 — 提分先从丢分最多、又最容易练的科目下手。</p>
+            <div id="diagList"></div>
+          </section>
+
+          <section class="card hidden" id="schoolsCard" aria-labelledby="h-schools">
+            <h2 id="h-schools">可报学校（对照 2025 年平行志愿线）</h2>
+            <p class="hint">按综合预估分分档：高于预估 3 分以上是冲，±3 分内是压线，低 3–18 分是稳，低 18 分以上是保底。</p>
+            <label class="chk"><input type="checkbox" id="showCross" checked /> 显示跨区学校（上中、交附、复附等）</label>
+            <div id="schoolGroups"></div>
+
+            <h2 style="margin-top:26px">目标校还差多少</h2>
+            <p class="hint">选一所目标高中，按各科丢分和提分性价比把缺口分摊到每一科。</p>
+            <div class="field" style="max-width:340px">
+              <label class="lab" for="targetSchool">目标学校</label>
+              <select id="targetSchool"></select>
+            </div>
+            <div class="gapbox" id="gapBox"></div>
+          </section>
+
+          <section class="card" aria-labelledby="h-ref">
+            <h2 id="h-ref">浦东主要高中近三年平行志愿线</h2>
+            <p class="hint">学业考 / 750 分口径。三年波动大多在 3–10 分内，是定目标最硬的锚。到校线为建平实验张江中学 2025 年名额分配到校线，已减去 50 分综合素质评价换算成学业考分。</p>
+            <table class="ref">
+              <thead>
+                <tr><th>学校</th><th class="n hist">2023</th><th class="n hist">2024</th><th class="n">2025</th><th class="n">到校（换算）</th><th class="n">到校 − 平行</th></tr>
+              </thead>
+              <tbody id="refBody"></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+
+      <footer class="notes">
+        <h2>使用口径说明</h2>
+        <ul>
+          <li>排名校准为粗略估算：以年级前约 10% 对应 700 分为假设锚点（该数据来自家长社区汇总，未见官方公示，未经核实），只在填了年级排名和总人数时启用；统考卷（一模 / 二模）的排名比校内卷更可信。</li>
+          <li>到校红利在中段市重点最大：2025 年川沙到校比平行低 12.5 分、南汇低 9 分、洋泾低 7.5 分；顶尖校到校反而可能高于平行线（建平高 3 分），因为校内竞争集中、名额少。</li>
+          <li>填报梯度原则：目标校定在「预估分 +10~15 分」一档，保底校定在「−15 分还稳进」一档，中间每 5–8 分拉开一个梯度，不要把志愿都挤在同一档。</li>
+          <li>分数线为 2023–2025 年公开录取数据整理，2026 年线以当年官方公布为准；本页是估算工具，不构成填报承诺。</li>
+        </ul>
+      </footer>
+    </div>
+
+    <script>
+    (function () {
+      "use strict";
+
+      /* ---------- 基础数据 ---------- */
+      // zk = 该科在中考 750 分中的满分（笔试/统考部分）
+      var SUBJECTS = [
+        { key: "yuwen",    name: "语文",        sub: "中考 150", defFull: 150, zk: 150, w: 1.2 },
+        { key: "shuxue",   name: "数学",        sub: "中考 150", defFull: 150, zk: 150, w: 1.3 },
+        { key: "yingyu",   name: "英语（笔试）", sub: "中考笔试 140，另有听说 10", defFull: 140, zk: 140, w: 1.1 },
+        { key: "wuli",     name: "物理（笔试）", sub: "综合测试内 70", defFull: 70, zk: 70, w: 1.1 },
+        { key: "huaxue",   name: "化学（笔试）", sub: "综合测试内 50", defFull: 50, zk: 50, w: 1.0 },
+        { key: "kuaxueke", name: "跨学科",       sub: "综合测试内 15", defFull: 15, zk: 15, w: 0.8 },
+        { key: "daofa",    name: "道法（统考）", sub: "统考 30，另有日常评价 30", defFull: 30, zk: 30, w: 0.6 },
+        { key: "lishi",    name: "历史（统考）", sub: "统考 30，另有日常评价 30", defFull: 30, zk: 30, w: 0.6 }
+      ];
+
+      // line25/24/23: 平行志愿线（学业考/750）；dx: 2025 张江到校线换算成学业考分（原 800 口径减 50）
+      var SCHOOLS = [
+        { name: "华东师范大学第二附属中学", area: "浦东", tag: "市重点", l25: 710,   l24: 706.5, l23: 705,   dx: null },
+        { name: "上海中学",                 area: "跨区·徐汇", tag: "市重点", l25: 709.5, l24: 706, l23: 704, dx: null },
+        { name: "上海交通大学附属中学",     area: "跨区·杨浦", tag: "市重点", l25: 710,   l24: 706.5, l23: 705, dx: null },
+        { name: "复旦大学附属中学",         area: "跨区·杨浦", tag: "市重点", l25: 709.5, l24: 706, l23: 703, dx: null },
+        { name: "浦东复旦附中分校",         area: "浦东", tag: "市重点", l25: 703.5, l24: 697,   l23: 693,   dx: 703 },
+        { name: "上海市实验学校",           area: "浦东", tag: "市重点", l25: 703,   l24: 701,   l23: 696.5, dx: null },
+        { name: "建平中学",                 area: "浦东", tag: "市重点", l25: 699.5, l24: 695,   l23: 693.5, dx: 702.5 },
+        { name: "进才中学",                 area: "浦东", tag: "市重点", l25: 696.5, l24: 690.5, l23: 689,   dx: 694 },
+        { name: "上海师范大学附属中学",     area: "浦东", tag: "市重点", l25: 695.5, l24: 689,   l23: 688,   dx: 688.5 },
+        { name: "上海中学东校",             area: "浦东", tag: "市重点", l25: 692,   l24: 685,   l23: 686,   dx: 686.5 },
+        { name: "洋泾中学",                 area: "浦东", tag: "市重点", l25: 689.5, l24: 682.5, l23: 683.5, dx: 682 },
+        { name: "川沙中学",                 area: "浦东", tag: "市重点", l25: 686.5, l24: 680.5, l23: 681,   dx: 674 },
+        { name: "建平中学筠溪分校",         area: "浦东", tag: "市重点分校", l25: 678.5, l24: null, l23: null, dx: null },
+        { name: "南汇中学",                 area: "浦东", tag: "市重点", l25: 674,   l24: 671.5, l23: 677,   dx: 665 },
+        { name: "东昌中学",                 area: "浦东", tag: "市重点", l25: 673,   l24: 668,   l23: 672,   dx: null },
+        { name: "高桥中学",                 area: "浦东", tag: "市重点", l25: 672.5, l24: 669,   l23: 664.5, dx: 670 },
+        { name: "进才中学根林分校",         area: "浦东", tag: "市重点分校", l25: 670, l24: null, l23: null, dx: null },
+        { name: "川沙中学友仁分校",         area: "浦东", tag: "市重点分校", l25: 665, l24: null, l23: null, dx: null },
+        { name: "上海海事大学附属北蔡高级中学", area: "浦东", tag: "区重点", l25: 663, l24: null, l23: null, dx: null },
+        { name: "周浦中学",                 area: "浦东", tag: "区重点", l25: 654.5, l24: null, l23: null, dx: null },
+        { name: "华理附浦东科技高中",       area: "浦东", tag: "区重点", l25: 654.5, l24: null, l23: null, dx: null },
+        { name: "上南中学",                 area: "浦东", tag: "区重点", l25: 647.5, l24: null, l23: null, dx: null },
+        { name: "新川中学",                 area: "浦东", tag: "区重点", l25: 645.5, l24: null, l23: null, dx: null },
+        { name: "陆行中学",                 area: "浦东", tag: "区重点", l25: 635,   l24: null, l23: null, dx: null },
+        { name: "三林中学",                 area: "浦东", tag: "区重点", l25: 634,   l24: null, l23: null, dx: null },
+        { name: "杨思中学",                 area: "浦东", tag: "区重点", l25: 626,   l24: null, l23: null, dx: null },
+        { name: "建平世纪中学",             area: "浦东", tag: "区重点", l25: 619.5, l24: null, l23: null, dx: null },
+        { name: "南汇第一中学",             area: "浦东", tag: "公办普高", l25: 609.5, l24: null, l23: null, dx: null },
+        { name: "香山中学",                 area: "浦东", tag: "公办普高", l25: 603, l24: null, l23: null, dx: null }
+      ];
+
+      // 排名校准锚点：[年级前百分比, 对应中考分]，按假设分布粗略标定（锚点数据来自家长社区汇总，未见官方公示，未经核实）
+      var RANK_ANCHORS = [
+        [0.3, 716], [0.5, 714], [1, 711], [2, 708], [3, 706], [5, 703], [7, 701],
+        [9.4, 700], [12, 695], [12.6, 694], [15, 690], [20, 684], [25, 678],
+        [30, 672], [35, 666], [40, 660], [50, 648], [60, 635], [70, 620],
+        [80, 600], [90, 568], [100, 500]
+      ];
+
+      var LS_RECORDS = "zhongkao-yugu-records-v1";
+      var LS_DRAFT = "zhongkao-yugu-draft-v1";
+
+      function $(id) { return document.getElementById(id); }
+      function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      function round5(v) { return Math.round(v * 2) / 2; }
+      function fmt(v) {
+        if (v === null || v === undefined || isNaN(v)) return "—";
+        var r = round5(v);
+        return (r % 1 === 0) ? String(r) : r.toFixed(1);
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* ---------- 构建科目行 ---------- */
+      var subjList = $("subjList");
+      SUBJECTS.forEach(function (s) {
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        row.id = "row-" + s.key;
+        row.innerHTML =
+          '<label class="chk" aria-label="本次考了' + s.name + '"><input type="checkbox" id="inc-' + s.key + '" checked /></label>' +
+          '<span class="sname">' + s.name + "<small>" + s.sub + "</small></span>" +
+          '<input type="number" id="score-' + s.key + '" min="0" step="0.5" inputmode="decimal" placeholder="得分" aria-label="' + s.name + '得分" />' +
+          '<input type="number" id="full-' + s.key + '" min="1" step="0.5" inputmode="decimal" value="' + s.defFull + '" aria-label="' + s.name + '满分" />' +
+          '<span class="rate" id="rate-' + s.key + '">—</span>';
+        subjList.appendChild(row);
+      });
+
+      /* ---------- 目标校下拉 ---------- */
+      var targetSel = $("targetSchool");
+      SCHOOLS.slice().sort(function (a, b) { return b.l25 - a.l25; }).forEach(function (sc) {
+        var o = document.createElement("option");
+        o.value = sc.name;
+        o.textContent = sc.name + "（2025 线 " + fmt(sc.l25) + "）";
+        targetSel.appendChild(o);
+      });
+      targetSel.value = "建平中学";
+
+      /* ---------- 参考线表 ---------- */
+      var refBody = $("refBody");
+      SCHOOLS.forEach(function (sc) {
+        var tr = document.createElement("tr");
+        var dxTxt = sc.dx === null ? "—" : fmt(sc.dx);
+        var diffTxt = "—";
+        if (sc.dx !== null) {
+          var d = round5(sc.dx - sc.l25);
+          diffTxt = (d > 0 ? "+" : "") + fmt(d);
+        }
+        tr.innerHTML =
+          "<td><b>" + esc(sc.name) + '</b> <span class="badge">' + esc(sc.area) + " · " + esc(sc.tag) + "</span></td>" +
+          '<td class="n hist">' + fmt(sc.l23) + "</td>" +
+          '<td class="n hist">' + fmt(sc.l24) + "</td>" +
+          '<td class="n"><b>' + fmt(sc.l25) + "</b></td>" +
+          '<td class="n">' + dxTxt + "</td>" +
+          '<td class="n">' + diffTxt + "</td>";
+        refBody.appendChild(tr);
+      });
+
+      /* ---------- 读取表单 ---------- */
+      function readState() {
+        var st = {
+          examName: $("examName").value.trim(),
+          examType: $("examType").value,
+          classRank: num($("classRank").value),
+          gradeRank: num($("gradeRank").value),
+          gradeTotal: num($("gradeTotal").value),
+          subjects: {},
+          assume: {
+            tiyu: num($("as-tiyu").value),
+            tingshuo: num($("as-tingshuo").value),
+            shiyan: num($("as-shiyan").value),
+            daofaDaily: num($("as-daofaDaily").value),
+            lishiDaily: num($("as-lishiDaily").value)
+          },
+          showCross: $("showCross").checked,
+          target: targetSel.value
+        };
+        SUBJECTS.forEach(function (s) {
+          st.subjects[s.key] = {
+            inc: $("inc-" + s.key).checked,
+            score: num($("score-" + s.key).value),
+            full: num($("full-" + s.key).value)
+          };
+        });
+        return st;
+      }
+
+      function applyState(st) {
+        if (!st) return;
+        $("examName").value = st.examName || "";
+        $("examType").value = st.examType || "school";
+        $("classRank").value = st.classRank === null || st.classRank === undefined ? "" : st.classRank;
+        $("gradeRank").value = st.gradeRank === null || st.gradeRank === undefined ? "" : st.gradeRank;
+        $("gradeTotal").value = st.gradeTotal === null || st.gradeTotal === undefined ? "" : st.gradeTotal;
+        SUBJECTS.forEach(function (s) {
+          var d = (st.subjects || {})[s.key] || {};
+          $("inc-" + s.key).checked = d.inc !== false;
+          $("score-" + s.key).value = d.score === null || d.score === undefined ? "" : d.score;
+          $("full-" + s.key).value = d.full === null || d.full === undefined ? s.defFull : d.full;
+        });
+        var a = st.assume || {};
+        if (a.tiyu !== null && a.tiyu !== undefined) $("as-tiyu").value = a.tiyu;
+        if (a.tingshuo !== null && a.tingshuo !== undefined) $("as-tingshuo").value = a.tingshuo;
+        if (a.shiyan !== null && a.shiyan !== undefined) $("as-shiyan").value = a.shiyan;
+        $("as-daofaDaily").value = a.daofaDaily === null || a.daofaDaily === undefined ? "" : a.daofaDaily;
+        $("as-lishiDaily").value = a.lishiDaily === null || a.lishiDaily === undefined ? "" : a.lishiDaily;
+        if (typeof st.showCross === "boolean") $("showCross").checked = st.showCross;
+        if (st.target) targetSel.value = st.target;
+        refresh();
+      }
+
+      /* ---------- 核心换算 ---------- */
+      function rankToScore(pct) {
+        var A = RANK_ANCHORS;
+        if (pct <= A[0][0]) return A[0][1];
+        for (var i = 1; i < A.length; i++) {
+          if (pct <= A[i][0]) {
+            var p0 = A[i - 1][0], s0 = A[i - 1][1], p1 = A[i][0], s1 = A[i][1];
+            return s0 + (s1 - s0) * (pct - p0) / (p1 - p0);
+          }
+        }
+        return A[A.length - 1][1];
+      }
+
+      function calc(st) {
+        var included = [], rates = [], rawScore = 0, rawFull = 0;
+        SUBJECTS.forEach(function (s) {
+          var d = st.subjects[s.key];
+          if (!d || !d.inc || d.score === null) return;
+          var full = d.full && d.full > 0 ? d.full : s.defFull;
+          var score = clamp(d.score, 0, full);
+          var rate = score / full;
+          var part = rate * s.zk;
+          included.push({ s: s, score: score, full: full, rate: rate, part: part, loss: s.zk - part });
+          rates.push(rate);
+          rawScore += score;
+          rawFull += full;
+        });
+        if (!included.length || rawFull <= 0) return null;
+
+        var avgRate = rates.reduce(function (a, b) { return a + b; }, 0) / rates.length;
+        var tested = included.reduce(function (a, x) { return a + x.part; }, 0);
+
+        // 估算构成：{name, val, full}
+        var est = [];
+        SUBJECTS.forEach(function (s) {
+          var d = st.subjects[s.key];
+          var done = d && d.inc && d.score !== null;
+          if (!done) est.push({ name: s.name + "（未考·按已考平均得分率估）", val: avgRate * s.zk, full: s.zk });
+        });
+        function rateOf(key) {
+          for (var i = 0; i < included.length; i++) if (included[i].s.key === key) return included[i].rate;
+          return avgRate;
+        }
+        var a = st.assume;
+        est.push({ name: "英语听说", val: a.tingshuo === null ? 9 : clamp(a.tingshuo, 0, 10), full: 10 });
+        est.push({ name: "理化实验操作", val: a.shiyan === null ? 14.5 : clamp(a.shiyan, 0, 15), full: 15 });
+        est.push({ name: "道法日常评价", val: a.daofaDaily === null ? round5(rateOf("daofa") * 30) : clamp(a.daofaDaily, 0, 30), full: 30 });
+        est.push({ name: "历史日常评价", val: a.lishiDaily === null ? round5(rateOf("lishi") * 30) : clamp(a.lishiDaily, 0, 30), full: 30 });
+        est.push({ name: "体育", val: a.tiyu === null ? 28.5 : clamp(a.tiyu, 0, 30), full: 30 });
+
+        var estVal = est.reduce(function (x, e) { return x + e.val; }, 0);
+        var estFull = est.reduce(function (x, e) { return x + e.full; }, 0);
+
+        var neutral = tested + estVal;
+        var conservative = tested + estVal * 0.92;
+        var optimistic = tested + Math.min(estFull, estVal * 1.05);
+        var prop = rawScore / rawFull * 750;
+
+        var rankEst = null, pct = null;
+        if (st.gradeRank && st.gradeTotal && st.gradeTotal > 0 && st.gradeRank >= 1) {
+          pct = st.gradeRank / st.gradeTotal * 100;
+          rankEst = rankToScore(pct);
+        }
+
+        var comp, low, high;
+        if (rankEst !== null) {
+          comp = (neutral + rankEst) / 2;
+          low = Math.min(conservative, rankEst - 8);
+          high = Math.max(optimistic, rankEst + 6);
+        } else {
+          comp = neutral; low = conservative; high = optimistic;
+        }
+        return {
+          included: included, tested: tested, est: est, estVal: estVal,
+          prop: prop, neutral: neutral, conservative: conservative, optimistic: optimistic,
+          rankEst: rankEst, pct: pct, comp: round5(comp), low: round5(low), high: round5(high),
+          rawScore: rawScore, rawFull: rawFull
+        };
+      }
+
+      /* ---------- 渲染 ---------- */
+      var lastCalc = null;
+
+      function refresh() {
+        var st = readState();
+        // 科目行状态与得分率
+        SUBJECTS.forEach(function (s) {
+          var d = st.subjects[s.key];
+          var row = $("row-" + s.key);
+          row.classList.toggle("off", !d.inc);
+          var rateEl = $("rate-" + s.key);
+          if (d.inc && d.score !== null && d.full) {
+            rateEl.textContent = Math.round(d.score / d.full * 1000) / 10 + "%";
+          } else rateEl.textContent = "—";
+        });
+
+        var r = calc(st);
+        lastCalc = r;
+        if (!r) {
+          $("resultEmpty").classList.remove("hidden");
+          $("resultBody").classList.add("hidden");
+          $("diagCard").classList.add("hidden");
+          $("schoolsCard").classList.add("hidden");
+          saveDraft(st);
+          return;
+        }
+        $("resultEmpty").classList.add("hidden");
+        $("resultBody").classList.remove("hidden");
+        $("diagCard").classList.remove("hidden");
+        $("schoolsCard").classList.remove("hidden");
+
+        $("compScore").textContent = fmt(r.comp);
+        $("compRange").textContent = fmt(r.low) + " – " + fmt(r.high);
+        $("mProp").textContent = fmt(r.prop);
+        $("mConst").textContent = fmt(r.neutral);
+        $("mConstSub").textContent = "已考科目折算 " + fmt(r.tested) + " 分 + 补回缺项约 " + fmt(r.estVal) + " 分。";
+        if (r.rankEst !== null) {
+          $("mRank").textContent = fmt(r.rankEst);
+          $("mRankSub").textContent = "年级第 " + st.gradeRank + " / " + st.gradeTotal + " 名，前 " + (Math.round(r.pct * 10) / 10) + "%，按假设分布粗略标定（未经官方数据核实）。";
+        } else {
+          $("mRank").textContent = "—";
+          $("mRankSub").textContent = "填了年级排名和总人数后显示；统考排名最可信。";
+        }
+
+        // 明细
+        var bb = $("breakdownBody");
+        bb.innerHTML = "";
+        r.included.forEach(function (x) {
+          var tr = document.createElement("tr");
+          tr.innerHTML = "<td>" + esc(x.s.name) + "（" + fmt(x.score) + " / " + fmt(x.full) + "）</td>" +
+            '<td class="n">' + fmt(x.part) + "</td>" + '<td class="n">' + x.s.zk + "</td>";
+          bb.appendChild(tr);
+        });
+        r.est.forEach(function (e) {
+          var tr = document.createElement("tr");
+          tr.innerHTML = "<td>" + esc(e.name) + '</td><td class="n">' + fmt(e.val) + "</td>" + '<td class="n">' + e.full + "</td>";
+          bb.appendChild(tr);
+        });
+        var trT = document.createElement("tr");
+        trT.innerHTML = "<td><b>合计（中性）</b></td>" + '<td class="n"><b>' + fmt(r.neutral) + '</b></td><td class="n"><b>750</b></td>';
+        bb.appendChild(trT);
+        $("scenarioNote").textContent = "保守档 " + fmt(r.conservative) + "（补回部分按 92% 计）、乐观档 " + fmt(r.optimistic) + "（按 105% 计、不超满分）。综合预估" +
+          (r.rankEst !== null ? "取「构成换算」与「排名校准」的均值，区间取两者的外沿。" : "在没有排名时等于构成换算的中性值。");
+
+        renderDiag(r);
+        renderSchools(st, r);
+        renderGap(st, r);
+        saveDraft(st);
+      }
+
+      function renderDiag(r) {
+        var list = $("diagList");
+        list.innerHTML = "";
+        var sorted = r.included.slice().sort(function (a, b) { return b.loss - a.loss; });
+        sorted.forEach(function (x) {
+          var pctRate = Math.round(x.rate * 1000) / 10;
+          var cls = x.rate >= 0.92 ? "" : (x.rate >= 0.82 ? "mid" : "low");
+          var row = document.createElement("div");
+          row.className = "diag-row";
+          row.innerHTML =
+            '<span class="dn">' + esc(x.s.name.replace("（笔试）", "").replace("（统考）", "")) + "</span>" +
+            '<span class="bar"><i class="' + cls + '" style="width:' + clamp(x.rate * 100, 0, 100) + '%"></i></span>' +
+            '<span class="dl">得分率 ' + pctRate + '%<br />丢 <b>' + fmt(x.loss) + "</b> 分</span>";
+          list.appendChild(row);
+        });
+      }
+
+      function bandOf(diff) {
+        if (diff > 3) return "sprint";
+        if (diff >= -3) return "band";
+        if (diff >= -18) return "stable";
+        return "safe";
+      }
+
+      function renderSchools(st, r) {
+        var wrap = $("schoolGroups");
+        wrap.innerHTML = "";
+        var groups = {
+          sprint: { title: "冲刺", note: "高于当前预估，定为学期目标", items: [] },
+          band:   { title: "压线", note: "和预估分基本持平，最不稳的一档", items: [] },
+          stable: { title: "稳妥", note: "按当前水平够得着", items: [] },
+          safe:   { title: "保底", note: "填报时垫底用", items: [] }
+        };
+        var hiddenFar = 0, hiddenLow = 0;
+        SCHOOLS.forEach(function (sc) {
+          if (!st.showCross && sc.area.indexOf("跨区") === 0) return;
+          var diff = round5(sc.l25 - r.comp);
+          if (diff > 28) { hiddenFar++; return; }
+          if (diff < -48) { hiddenLow++; return; }
+          groups[bandOf(diff)].items.push({ sc: sc, diff: diff });
+        });
+        ["sprint", "band", "stable", "safe"].forEach(function (k) {
+          var g = groups[k];
+          if (!g.items.length) return;
+          g.items.sort(function (a, b) { return b.sc.l25 - a.sc.l25; });
+          var div = document.createElement("div");
+          div.className = "group";
+          var html = '<h3><span class="tag ' + k + '">' + g.title + "</span> " + g.note + "</h3>";
+          g.items.forEach(function (it) {
+            var sc = it.sc;
+            html += '<div class="school">' +
+              '<span class="sn">' + esc(sc.name) + "</span>" +
+              '<span class="meta">' + esc(sc.area) + " · " + esc(sc.tag) + "</span>";
+            if (sc.dx !== null) {
+              var dd = round5(sc.dx - sc.l25);
+              if (dd <= -5) html += '<span class="badge dx-good">到校低 ' + fmt(-dd) + " 分</span>";
+              else if (dd > 0) html += '<span class="badge">到校高 ' + fmt(dd) + " 分</span>";
+            }
+            html += '<span class="line"><b>' + fmt(sc.l25) + "</b>" +
+              '<span class="diff">' + (it.diff > 0 ? "还差 " + fmt(it.diff) + " 分" : it.diff === 0 ? "正好压线" : "高出 " + fmt(-it.diff) + " 分") + "</span></span></div>";
+          });
+          div.innerHTML = html;
+          wrap.appendChild(div);
+        });
+        var notes = [];
+        if (hiddenFar) notes.push("另有 " + hiddenFar + " 所学校高出预估 28 分以上，未列入冲刺（可作远期目标看参考线表）。");
+        if (hiddenLow) notes.push("另有 " + hiddenLow + " 所学校低于预估 48 分以上，未全部列出。");
+        if (notes.length) {
+          var p = document.createElement("p");
+          p.className = "more-note";
+          p.textContent = notes.join(" ");
+          wrap.appendChild(p);
+        }
+      }
+
+      function renderGap(st, r) {
+        var box = $("gapBox");
+        var sc = null;
+        for (var i = 0; i < SCHOOLS.length; i++) if (SCHOOLS[i].name === st.target) sc = SCHOOLS[i];
+        if (!sc) { box.innerHTML = ""; return; }
+        var gap = round5(sc.l25 - r.comp);
+        if (gap <= 0) {
+          box.innerHTML = '<div class="g-head">目标 <b>' + esc(sc.name) + "</b>：综合预估已高出 2025 年线（" + fmt(sc.l25) + "）" +
+            fmt(-gap) + " 分。注意这只是按去年线估算，当年线和校内竞争都会变，别把志愿只压在这一所。</div>";
+          return;
+        }
+        // 按 丢分 × 提分权重 分摊
+        var pool = r.included.filter(function (x) { return x.loss > 0.5; });
+        var totalW = pool.reduce(function (a, x) { return a + x.loss * x.s.w; }, 0);
+        var allocs = pool.map(function (x) {
+          return { name: x.s.name.replace("（笔试）", "").replace("（统考）", ""), raw: totalW > 0 ? gap * (x.loss * x.s.w) / totalW : 0 };
+        }).sort(function (a, b) { return b.raw - a.raw; });
+        var rounded = allocs.map(function (a) { return { name: a.name, v: round5(a.raw) }; });
+        var sum = rounded.reduce(function (a, x) { return a + x.v; }, 0);
+        if (rounded.length && Math.abs(sum - gap) >= 0.5) {
+          rounded[0].v = round5(rounded[0].v + (gap - sum));
+          if (rounded[0].v < 0) rounded[0].v = 0;
+        }
+        var html = '<div class="g-head">目标 <b>' + esc(sc.name) + "</b>（2025 线 " + fmt(sc.l25) + "）：还差 <b>" + fmt(gap) + " 分</b>，建议这样分摊到各科——</div>";
+        html += '<div class="alloc">';
+        rounded.forEach(function (a) {
+          if (a.v > 0) html += "<span>" + esc(a.name) + " <b>+" + fmt(a.v) + "</b></span>";
+        });
+        html += "</div>";
+        html += '<p class="more-note" style="margin-top:10px">分摊按各科当前丢分和提分性价比加权（数学、语文权重最高，小科接近满分时自动少分）。落到校内卷上，就是下次考试总分再涨约 ' +
+          fmt(gap / 750 * r.rawFull) + " 分（按这次满分 " + fmt(r.rawFull) + " 折算）。</p>";
+        box.innerHTML = html;
+      }
+
+      /* ---------- 本地记录 ---------- */
+      function loadRecords() {
+        try { return JSON.parse(localStorage.getItem(LS_RECORDS) || "[]"); }
+        catch (e) { return []; }
+      }
+      function storeRecords(recs) {
+        try { localStorage.setItem(LS_RECORDS, JSON.stringify(recs)); } catch (e) {}
+      }
+      function saveDraft(st) {
+        try { localStorage.setItem(LS_DRAFT, JSON.stringify(st)); } catch (e) {}
+      }
+      function typeName(t) {
+        return t === "district" ? "浦东统考" : t === "school" ? "学校自命题" : "其他";
+      }
+      function renderRecords() {
+        var recs = loadRecords();
+        var list = $("recList");
+        list.innerHTML = "";
+        if (!recs.length) {
+          list.innerHTML = '<p class="more-note">还没有保存的记录。填好一次成绩后点「保存这条记录」。</p>';
+          return;
+        }
+        recs.forEach(function (rec) {
+          var div = document.createElement("div");
+          div.className = "rec";
+          var when = new Date(rec.savedAt);
+          var dateTxt = when.getFullYear() + "-" + (when.getMonth() + 1) + "-" + when.getDate();
+          div.innerHTML =
+            '<span class="rn">' + esc(rec.state.examName || "未命名考试") + "</span>" +
+            '<span class="rm">' + typeName(rec.state.examType) + " · 保存于 " + dateTxt +
+            (rec.comp !== null && rec.comp !== undefined ? " · 综合预估 " + fmt(rec.comp) : "") +
+            (rec.state.gradeRank ? " · 年级第 " + rec.state.gradeRank + " 名" : "") + "</span>" +
+            '<span class="acts"><button type="button" class="btn small" data-act="load" data-id="' + rec.id + '">载入</button>' +
+            '<button type="button" class="btn small danger" data-act="del" data-id="' + rec.id + '">删除</button></span>';
+          list.appendChild(div);
+        });
+      }
+
+      $("recList").addEventListener("click", function (ev) {
+        var btn = ev.target.closest("button[data-act]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-id");
+        var recs = loadRecords();
+        if (btn.getAttribute("data-act") === "del") {
+          storeRecords(recs.filter(function (r) { return String(r.id) !== id; }));
+          renderRecords();
+        } else {
+          for (var i = 0; i < recs.length; i++) {
+            if (String(recs[i].id) === id) { applyState(recs[i].state); break; }
+          }
+        }
+      });
+
+      $("btnSave").addEventListener("click", function () {
+        var st = readState();
+        var r = calc(st);
+        if (!r) {
+          $("examName").focus();
+          var note = $("resultEmpty");
+          note.textContent = "先填入至少一科成绩，再保存记录。";
+          return;
+        }
+        var recs = loadRecords();
+        recs.unshift({ id: Date.now(), savedAt: new Date().toISOString(), state: st, comp: r.comp });
+        storeRecords(recs.slice(0, 30));
+        renderRecords();
+        this.textContent = "已保存 ✓";
+        var btn = this;
+        setTimeout(function () { btn.textContent = "保存这条记录"; }, 1600);
+      });
+
+      var clearArmed = false, clearTimer = null;
+      $("btnClear").addEventListener("click", function () {
+        if (!clearArmed) {
+          clearArmed = true;
+          this.textContent = "再点一次确认清空";
+          var btn = this;
+          clearTimer = setTimeout(function () { clearArmed = false; btn.textContent = "清空表单"; }, 3000);
+          return;
+        }
+        clearTimeout(clearTimer);
+        clearArmed = false;
+        this.textContent = "清空表单";
+        applyState({
+          examName: "", examType: "school", classRank: null, gradeRank: null, gradeTotal: null,
+          subjects: {}, assume: { tiyu: 28.5, tingshuo: 9, shiyan: 14.5, daofaDaily: null, lishiDaily: null },
+          showCross: $("showCross").checked, target: targetSel.value
+        });
+        SUBJECTS.forEach(function (s) { $("score-" + s.key).value = ""; });
+        try { localStorage.removeItem(LS_DRAFT); } catch (e) {}
+        refresh();
+      });
+
+      /* ---------- 事件绑定与初始化 ---------- */
+      document.querySelectorAll("input, select").forEach(function (el) {
+        el.addEventListener("input", refresh);
+        el.addEventListener("change", refresh);
+      });
+
+      (function init() {
+        var draft = null;
+        try { draft = JSON.parse(localStorage.getItem(LS_DRAFT) || "null"); } catch (e) {}
+        if (draft) applyState(draft); else refresh();
+        renderRecords();
+      })();
+    })();
+    </script>
+  </body>
+</html>
