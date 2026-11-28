@@ -224,9 +224,11 @@
       .tag.stable { background: var(--accent-soft); color: var(--accent); }
       .tag.safe { background: var(--blue-soft); color: var(--blue); }
       .school {
-        display: flex; align-items: baseline; gap: 10px;
+        display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
         padding: 9px 2px; border-top: 1px solid var(--line);
       }
+      .school .gk { flex: 0 0 100%; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; }
+      .gapbox .gk { margin-top: 10px; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
       .school .sn { font-weight: 700; }
       .school .meta { color: var(--muted); font-size: 12.5px; }
       .school .line { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -406,7 +408,7 @@
               <div id="planDq"></div>
             </div>
             <div class="group">
-              <h3><span class="tag band">到校</span> 名额分配到校 · 填 1 所（只拼校内排名）</h3>
+              <h3><span class="tag band">到校</span> 名额分配到校 · 填 2 个平行志愿（只拼校内排名）</h3>
               <div id="planDx"></div>
             </div>
             <div class="group">
@@ -443,7 +445,7 @@
           <li>年份核对结论：本页 2023、2024、2025 三列已经对照浦东新区教育局官方文件逐项复核，年份没有错位（2025 年建平 699.5、进才 696.5 为官方确认值）；此前个别学校（华二、上中、交大附中、复旦附中）的数值有误，现已按官方文件改正，并新增 2026 年一列。</li>
           <li>2026 年中考题目偏易，各校平行线整体比 2025 年涨约 5–7 分；2027 年是新教材首届，难度大概率回归，跨年比较请以名次对位为主、分数为辅，不要直接把 2026 年的分数当 2027 年的门槛。</li>
           <li>排名校准用的是假设锚点（年级前约 10% 对应 700 分一带），来自家长社区汇总，未见官方公示、未经核实，只在填了年级排名和总人数时启用；统考卷（一模 / 二模）的排名比校内卷更可信。</li>
-          <li>到区、到校都是先于平行志愿录取的批次，没录上不影响平行志愿，所以都该填跳一跳够得到的学校。张江的到校名额很少（2026 年共 15 个），建平、浦东复旦附中分校各只有 1 个且到校线高于其平行线，非年级最前列不要占用到校志愿。</li>
+          <li>到区、到校都是先于平行志愿录取的批次，没录上不影响平行志愿，所以都该填跳一跳够得到的学校。名额分配到校按现行规则可填 2 个平行志愿（分数优先、遵循志愿顺序，高线在前）；张江的到校名额很少（2026 年共 15 个），建平、浦东复旦附中分校各只有 1 个且到校线高于其平行线，只适合稳居年级前列时放在第 1 志愿搏一搏，第 2 志愿务必放一所够得着的学校兜底。</li>
           <li>填报梯度原则：目标校定在「预估分 +10~15 分」一档，保底校定在「−15 分还稳进」一档，中间每 5–8 分拉开一个梯度，不要把志愿都挤在同一档。</li>
           <li>学校地址为已核实的现行教学校区地址；建平中学筠溪分校有两种官方说法（招聘公告作南曹路1301号、官方登记作和融路271号），表中并列标注「待确认」，以学校正式公布为准。</li>
           <li>离家距离 / 车程以孙农路398弄为起点按直线距离估算，非导航实测；起点坐标为近似值，实测坐标算出的学校距离带约 ±0.5 km 误差。早高峰按平峰车程×约1.5估算（跨区高速路段约1.3–1.4），雨天和开学首周会更久；5 所标「按地址估算」的学校坐标未核实，误差可能达 ±2 km。建平中学筠溪分校按南曹路1301号与和融路271号两个候选地址分别估算并列显示，地址仍待确认。</li>
@@ -592,6 +594,30 @@
         { name: "南汇中学", dq25: 728, dq26: 736, plan: 14 },
         { name: "高桥中学", dq25: 721.5, dq26: 732.5, plan: 10 }
       ];
+
+      // 高考出口参考：上海官方不公布各校 985/211 录取率，以下为已整理的家长会 / 媒体汇总，年份口径不一，只看梯队；
+      // 未列入此表的学校暂无已整理的汇总数据，页面上如实标注，不估算、不补数
+      var GAOKAO = {
+        "建平中学": "约 1/3 进 985、约 2/3 达 211 及以上（2026 届复交 50+）",
+        "进才中学": "211 录取率约 49%，一本率 80% 以上",
+        "上海市实验学校": "985 约 63%、211 约 80%、清北 10 人（2024 年）",
+        "浦东复旦附中分校": "复旦 17 人、交大 12 人（2023 年），无公开 985 率",
+        "格致中学": "一本率约 82%，综评复交 14 人（2023 年）",
+        "上海师范大学附属中学": "综评达线率 85% 以上，一本率约 77%",
+        "上海中学东校": "综评达线率 90%，全员本科（2026 届）",
+        "洋泾中学": "特控率约 40%–70%，年级前 20%–25% 可达本地 211",
+        "川沙中学": "一本率约 55%",
+        "南汇中学": "一本率约 49%",
+        "东昌中学": "一本率约 50%"
+      };
+      function gkHtml(name) {
+        if (GAOKAO[name]) return '<span class="gk">高考出口参考（家长会 / 媒体汇总）：' + esc(GAOKAO[name]) + "</span>";
+        return '<span class="gk">高考出口参考：暂无已整理的家长会 / 媒体汇总数据</span>';
+      }
+      function gkLine(name) {
+        if (GAOKAO[name]) return '<div class="gk">高考出口参考（家长会 / 媒体汇总）：' + esc(GAOKAO[name]) + "</div>";
+        return '<div class="gk">高考出口参考：暂无已整理的家长会 / 媒体汇总数据</div>';
+      }
 
       // 平行志愿推荐梯队（按 2026 线从高到低的 15 个志愿顺序）
       var PLAN15 = [
@@ -962,7 +988,8 @@
               else if (dd > 0) html += '<span class="badge">到校高 ' + fmt(dd) + " 分</span>";
             }
             html += '<span class="line"><b>' + fmt(lineOf(sc)) + "</b>" +
-              '<span class="diff">' + (it.diff > 0 ? "还差 " + fmt(it.diff) + " 分" : it.diff === 0 ? "正好压线" : "高出 " + fmt(-it.diff) + " 分") + "</span></span></div>";
+              '<span class="diff">' + (it.diff > 0 ? "还差 " + fmt(it.diff) + " 分" : it.diff === 0 ? "正好压线" : "高出 " + fmt(-it.diff) + " 分") + "</span></span>" +
+              gkHtml(sc.name) + "</div>";
           });
           div.innerHTML = html;
           wrap.appendChild(div);
@@ -986,7 +1013,8 @@
         var gap = round5(lineOf(sc) - r.comp);
         if (gap <= 0) {
           box.innerHTML = '<div class="g-head">目标 <b>' + esc(sc.name) + "</b>：综合预估已高出 2026 年线（" + fmt(lineOf(sc)) + "）" +
-            fmt(-gap) + " 分。注意 2026 年试卷偏易、线偏高，这只是按 2026 年线估算，当年线和校内竞争都会变，别把志愿只压在这一所。</div>";
+            fmt(-gap) + " 分。注意 2026 年试卷偏易、线偏高，这只是按 2026 年线估算，当年线和校内竞争都会变，别把志愿只压在这一所。</div>" +
+            gkLine(sc.name);
           return;
         }
         // 按 丢分 × 提分权重 分摊
@@ -1009,14 +1037,16 @@
         html += "</div>";
         html += '<p class="more-note" style="margin-top:10px">分摊按各科当前丢分和提分性价比加权（数学、语文权重最高，小科接近满分时自动少分）。落到校内卷上，就是下次考试总分再涨约 ' +
           fmt(gap / 750 * r.rawFull) + " 分（按这次满分 " + fmt(r.rawFull) + " 折算）。</p>";
+        html += gkLine(sc.name);
         box.innerHTML = html;
       }
 
       /* ---------- 志愿填报推荐 ---------- */
-      function planRow(name, meta, lineTxt, diffTxt) {
+      function planRow(name, meta, lineTxt, diffTxt, schoolName) {
         return '<div class="school"><span class="sn">' + esc(name) + '</span>' +
           '<span class="meta">' + esc(meta) + '</span>' +
-          '<span class="line"><b>' + esc(lineTxt) + '</b><span class="diff">' + esc(diffTxt) + "</span></span></div>";
+          '<span class="line"><b>' + esc(lineTxt) + '</b><span class="diff">' + esc(diffTxt) + "</span></span>" +
+          (schoolName ? gkHtml(schoolName) : "") + "</div>";
       }
       function vsTxt(diff) {
         if (diff > 0) return "比预估高 " + fmt(diff) + " 分 · 冲";
@@ -1031,53 +1061,54 @@
         if (r.comp >= 700) {
           var d1 = dqByName("上海中学东校");
           dqHtml += planRow("上海中学东校", "首选 · 2026 浦东计划 " + d1.plan + " 个",
-            "到区线 " + fmt(d1.dq26), "名额分 " + fmt(d1.dq26) + "，你的预估名额分约 " + fmt(mingE) + "，正好冲一冲");
+            "到区线 " + fmt(d1.dq26), "名额分 " + fmt(d1.dq26) + "，你的预估名额分约 " + fmt(mingE) + "，正好冲一冲", "上海中学东校");
           var d2 = dqByName("格致中学");
           dqHtml += planRow("格致中学", "备选 · 跨区黄浦 · 2026 浦东计划 " + d2.plan + " 个",
-            "到区线 " + fmt(d2.dq26), "名额分 " + fmt(d2.dq26) + "，比上中东校低 2 分，命中率更高");
+            "到区线 " + fmt(d2.dq26), "名额分 " + fmt(d2.dq26) + "，比上中东校低 2 分，命中率更高", "格致中学");
         } else {
           var g1 = dqByName("格致中学");
           dqHtml += planRow("格致中学", "首选 · 跨区黄浦 · 2026 浦东计划 " + g1.plan + " 个",
-            "到区线 " + fmt(g1.dq26), "两年线 741.5 / 748.5，是头部校里最贴当前定位的一所");
+            "到区线 " + fmt(g1.dq26), "两年线 741.5 / 748.5，是头部校里最贴当前定位的一所", "格致中学");
           var g2 = dqByName("上海中学东校");
           dqHtml += planRow("上海中学东校", "备选 · 2026 浦东计划 " + g2.plan + " 个",
-            "到区线 " + fmt(g2.dq26), "预估学业考到 700（名额分 750）以上时改填这所冲");
+            "到区线 " + fmt(g2.dq26), "预估学业考到 700（名额分 750）以上时改填这所冲", "上海中学东校");
         }
         var jp = dqByName("建平中学");
         dqHtml += '<p class="more-note">不建议到区填建平：浦东计划只有 ' + jp.plan + " 个，两年到区线 " + fmt(jp.dq25) + " / " + fmt(jp.dq26) +
           "（名额分）全区最高一档，命中率低；建平留到平行志愿第 4 位去够更划算。到区按名额分（800 制）比较，上面已把你的预估学业考分 +50 换成名额分口径。</p>";
         $("planDq").innerHTML = dqHtml;
 
-        // —— 到校：1 个志愿，只看校内排名 ——
+        // —— 到校：2 个平行志愿，只看校内排名（分数优先、遵循志愿顺序，高线在前）——
         var dxHtml = "";
         var rank = st.gradeRank;
-        function dxRow(name, why) {
+        function dxRow(name, slot, why) {
           var sc = schoolByName(name);
           var meta = why + " · 2026 张江计划 " + (sc.dxP26 === null || sc.dxP26 === undefined ? "—" : sc.dxP26) + " 个";
           var line = sc.dx26 !== null && sc.dx26 !== undefined ? "到校线（换算）" + fmt(sc.dx26) : "2026 无到校计划";
           var diff = sc.dx26 !== null && sc.dx26 !== undefined ? vsTxt(round5(sc.dx26 - r.comp)) : "参考 2025 换算线 " + fmt(sc.dx);
-          return planRow(name, meta, line, diff);
+          return planRow(slot + " · " + name, meta, line, diff, name);
         }
         if (rank && rank >= 1) {
           if (rank <= 3) {
-            dxHtml += dxRow("建平中学", "年级前 3 名才考虑 · 到校仅 1 个名额");
-            dxHtml += dxRow("进才中学", "更稳的选择 · 2026 张江 2 个名额");
+            dxHtml += dxRow("建平中学", "第 1 志愿", "稳居年级前 3 名可搏 · 仅 1 个名额，换算线全校最高一档；浦东复旦附中分校（换算 716）同为可搏选项，二选一放第 1 志愿");
+            dxHtml += dxRow("进才中学", "第 2 志愿", "兜底 · 2026 张江 2 个名额，是头部校里名额最多的");
           } else if (rank <= 10) {
-            dxHtml += dxRow("进才中学", "首选 · 2026 张江 2 个名额，是头部校里名额最多的");
-            dxHtml += dxRow("上海中学东校", "备选 · 2 个名额，换算线在定位中枢");
+            dxHtml += dxRow("进才中学", "第 1 志愿", "2026 张江 2 个名额，是头部校里名额最多的");
+            dxHtml += dxRow("上海中学东校", "第 2 志愿", "2 个名额，换算线 686.5 / 699.5 在定位中枢");
           } else if (rank <= 20) {
-            dxHtml += dxRow("上海中学东校", "首选 · 2 个名额 · 换算线 686.5 / 699.5 正对定位中枢");
-            dxHtml += dxRow("洋泾中学", "备选 · 2 个名额，更稳妥");
+            dxHtml += dxRow("上海中学东校", "第 1 志愿", "2 个名额 · 换算线 686.5 / 699.5 正对定位中枢");
+            dxHtml += dxRow("洋泾中学", "第 2 志愿", "2 个名额，更稳妥");
           } else {
-            dxHtml += dxRow("洋泾中学", "首选 · 2 个名额 · 换算线 682 / 685.5 相对稳妥");
-            dxHtml += dxRow("南汇中学", "备选 · 2026 张江 3 个名额，名额最多");
+            dxHtml += dxRow("洋泾中学", "第 1 志愿", "2 个名额 · 换算线 682 / 685.5 相对稳妥");
+            dxHtml += dxRow("南汇中学", "第 2 志愿", "2026 张江 3 个名额，名额最多");
           }
-          dxHtml += '<p class="more-note">你填的年级排名是第 ' + rank + " 名。到校只在本校学生之间竞争，排名比分数更算数；建平、浦东复旦附中分校到校各只有 1 个名额、换算线 702.5–716，非年级前 3 名不要占用到校志愿。</p>";
+          dxHtml += '<p class="more-note">你填的年级排名是第 ' + rank + " 名。到校可填 2 个平行志愿，只在本校学生之间竞争，排名比分数更算数，按分数优先、遵循志愿顺序录取，所以高线学校放前面。建平、浦东复旦附中分校到校各只有 1 个名额、换算线 711 / 716，只适合稳居年级前 3 名时放第 1 志愿搏一搏，第 2 志愿务必放够得着的学校。</p>";
         } else {
-          dxHtml += dxRow("进才中学", "年级前 10 名填 · 2026 张江 2 个名额");
-          dxHtml += dxRow("上海中学东校", "年级 10–20 名填 · 2 个名额，换算线在定位中枢");
-          dxHtml += dxRow("洋泾中学", "年级 20 名以后填 · 2 个名额，相对稳妥");
-          dxHtml += '<p class="more-note">到校只拼校内排名：在表单里填上年级排名，这里会按名次收窄到一所首选。建平、浦东复旦附中分校到校各只有 1 个名额，非年级前 3 名不要占用。</p>';
+          dxHtml += dxRow("进才中学", "第 1 志愿（前 10 名）", "2026 张江 2 个名额");
+          dxHtml += dxRow("上海中学东校", "第 2 志愿（前 10 名）／第 1 志愿（10–20 名）", "2 个名额，换算线在定位中枢");
+          dxHtml += dxRow("洋泾中学", "第 2 志愿（10–20 名）／第 1 志愿（20 名以后）", "2 个名额，相对稳妥");
+          dxHtml += dxRow("南汇中学", "第 2 志愿（20 名以后）", "2026 张江 3 个名额，名额最多");
+          dxHtml += '<p class="more-note">到校可填 2 个平行志愿，只拼校内排名：在表单里填上年级排名，这里会按名次收窄到一组（第 1 + 第 2 志愿）推荐。建平、浦东复旦附中分校到校各只有 1 个名额，只适合稳居年级前 3 名时放第 1 志愿搏一搏。</p>';
         }
         $("planDx").innerHTML = dxHtml;
 
@@ -1088,7 +1119,7 @@
           if (!sc) return;
           var ln = lineOf(sc);
           pxHtml += planRow("第 " + (i + 1) + " 志愿 · " + name, sc.area + " · " + sc.tag,
-            "2026 线 " + fmt(ln), vsTxt(round5(ln - r.comp)));
+            "2026 线 " + fmt(ln), vsTxt(round5(ln - r.comp)), name);
         });
         pxHtml += '<p class="more-note">这套梯队按 2026 年线从高到低排，前 3 个是冲、4–9 是定位中枢、10–15 是稳和保底。2027 年是新教材首届，实际填报时按一模、二模的区排名名次对位微调顺序，不要死守分数。</p>';
         $("planPx").innerHTML = pxHtml;
