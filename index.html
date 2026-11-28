@@ -240,7 +240,15 @@
       table.ref th, table.ref td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: left; }
       table.ref th { color: var(--ink-soft); font-size: 12.5px; border-top: none; }
       table.ref td.n, table.ref th.n { text-align: right; font-variant-numeric: tabular-nums; }
-      @media (max-width: 640px) { table.ref .hist { display: none; } }
+      table.ref td.addr { color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; min-width: 9em; }
+      table.ref td.dist { font-size: 12.5px; line-height: 1.5; min-width: 7.5em; }
+      @media (max-width: 640px) {
+        table.ref .hist { display: none; }
+        table.ref th, table.ref td { padding: 6px 5px; font-size: 12px; }
+        table.ref td.addr { font-size: 11.5px; min-width: 6.5em; }
+        table.ref td.dist { font-size: 11.5px; min-width: 5.5em; }
+        table.ref .badge { display: none; }
+      }
 
       .rec { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-top: 1px solid var(--line); flex-wrap: wrap; }
       .rec .rn { font-weight: 700; }
@@ -412,7 +420,7 @@
             <p class="hint">学业考 / 750 分口径，已按浦东新区教育局官方文件逐年核对（2023–2025 年份无错位）。2026 年试卷偏易，线普涨约 5–7 分。到校线为建平实验张江中学的名额分配到校线，已减去 50 分综合素质评价换算成学业考分，括号内是给张江的计划数；张江到校计划总数 2025 年 12 个、2026 年 15 个。</p>
             <table class="ref">
               <thead>
-                <tr><th>学校</th><th class="n hist">2023</th><th class="n hist">2024</th><th class="n">2025</th><th class="n">2026</th><th class="n hist">到校 2025（换算）</th><th class="n">到校 2026（换算）</th><th>离家距离 / 车程</th></tr>
+                <tr><th>学校</th><th class="n hist">2023</th><th class="n hist">2024</th><th class="n">2025</th><th class="n">2026</th><th class="n hist">到校 2025（换算）</th><th class="n">到校 2026（换算）</th><th>学校地址</th><th>离家距离 / 车程</th></tr>
               </thead>
               <tbody id="refBody"></tbody>
             </table>
@@ -421,7 +429,7 @@
             <p class="hint">到区线是 800 制名额分（学业考 750 + 综合素质评价 50），括号内为减去 50 分后的学业考换算分，方便和预估分直接比。计划数为该校 2026 年在浦东的到区计划，来源为上海市教育考试院公示汇总。</p>
             <table class="ref">
               <thead>
-                <tr><th>学校</th><th class="n">到区 2025</th><th class="n">到区 2026</th><th class="n">2026 浦东计划</th><th>离家距离 / 车程</th></tr>
+                <tr><th>学校</th><th class="n">到区 2025</th><th class="n">到区 2026</th><th class="n">2026 浦东计划</th><th>学校地址</th><th>离家距离 / 车程</th></tr>
               </thead>
               <tbody id="dqBody"></tbody>
             </table>
@@ -437,7 +445,8 @@
           <li>排名校准用的是假设锚点（年级前约 10% 对应 700 分一带），来自家长社区汇总，未见官方公示、未经核实，只在填了年级排名和总人数时启用；统考卷（一模 / 二模）的排名比校内卷更可信。</li>
           <li>到区、到校都是先于平行志愿录取的批次，没录上不影响平行志愿，所以都该填跳一跳够得到的学校。张江的到校名额很少（2026 年共 15 个），建平、浦东复旦附中分校各只有 1 个且到校线高于其平行线，非年级最前列不要占用到校志愿。</li>
           <li>填报梯度原则：目标校定在「预估分 +10~15 分」一档，保底校定在「−15 分还稳进」一档，中间每 5–8 分拉开一个梯度，不要把志愿都挤在同一档。</li>
-          <li>离家距离 / 车程以孙农路398弄为起点按直线距离估算，非导航实测，早晚高峰更久；起点坐标为近似值，各校距离带约 ±0.5 km 误差。标「待核实」的 5 所因校址尚待确认，暂不给距离数字。</li>
+          <li>学校地址为已核实的现行教学校区地址；建平中学筠溪分校有两种官方说法（招聘公告作南曹路1301号、官方登记作和融路271号），表中并列标注「待确认」，以学校正式公布为准。</li>
+          <li>离家距离 / 车程以孙农路398弄为起点按直线距离估算，非导航实测，早晚高峰更久；起点坐标为近似值，各校距离带约 ±0.5 km 误差。浦东复旦附中分校、上海中学东校、进才中学根林分校、建平世纪中学、建平中学筠溪分校 5 所距离尚未测算，仍标「待核实」，地址列照常显示。</li>
           <li>数据来源：浦东新区教育局（pudong.gov.cn）、上海市教育考试院（shmeea.edu.cn）公布的录取分数线与招生计划官方文件；2027 年线和计划以当年官方公布为准。本页是估算工具，不构成填报承诺。</li>
         </ul>
       </footer>
@@ -529,6 +538,42 @@
         "进才中学根林分校": "待核实（航头鹤涛路51号教学校区）",
         "建平世纪中学": "待核实（花木玉兰路356号）",
         "建平中学筠溪分校": "待核实（地址有两种说法）"
+      };
+
+      // 学校地址：已核实的现行地址（教学校区）；建平筠溪分校两种官方说法并列，待确认
+      var ADDR = {
+        "华东师范大学第二附属中学": "浦东新区晨晖路555号",
+        "上海中学": "徐汇区上中路400号",
+        "上海交通大学附属中学": "宝山区殷高路42号",
+        "复旦大学附属中学": "杨浦区国权路383号",
+        "浦东复旦附中分校": "浦东新区金睦路366号",
+        "上海市实验学校": "浦东新区东明路300号（中学部）",
+        "建平中学": "浦东新区崮山路517号",
+        "进才中学": "浦东新区杨高中路2788号",
+        "上海师范大学附属中学": "浦东新区浦星公路388号",
+        "上海中学东校": "浦东新区临港橄榄路99号（高中部）",
+        "洋泾中学": "浦东新区潍坊路111号",
+        "川沙中学": "浦东新区川沙镇营洪路481号",
+        "建平中学筠溪分校": "南曹路1301号（招聘公告）／和融路271号（官方登记）· 待确认",
+        "东昌中学": "浦东新区栖霞路34号",
+        "南汇中学": "浦东新区惠南镇学海路288号",
+        "高桥中学": "浦东新区高桥镇季景北路859号",
+        "进才中学根林分校": "浦东新区航头镇鹤涛路51号（教学校区）",
+        "川沙中学友仁分校": "浦东新区川沙镇新川路324号",
+        "上海海事大学附属北蔡高级中学": "浦东新区北蔡镇莲园路246号",
+        "洋泾中学南校": "浦东新区龙阳路666号（高中部）",
+        "华东师范大学附属周浦中学": "浦东新区周浦镇繁荣路188号",
+        "华理附浦东科技高中": "浦东新区惠南镇通济路929号",
+        "上南中学": "浦东新区华绣路260号",
+        "新川中学": "浦东新区妙川路981号（新校区）",
+        "三林中学": "浦东新区和融路271号（现临时校区，原址三林路658号改扩建中）",
+        "陆行中学": "浦东新区金桥路1288号",
+        "杨思中学": "浦东新区海阳路555号",
+        "建平世纪中学": "浦东新区花木玉兰路356号",
+        "南汇第一中学": "浦东新区惠南镇卫星东路16号",
+        "香山中学": "浦东新区浦泽路151弄50号",
+        "格致中学": "黄浦区广西北路66号",
+        "大同中学": "黄浦区南车站路353号"
       };
 
       // 名额分配到区（浦东）：dq 为 800 制名额分，括号换算学业考 = 名额分 − 50；plan 为 2026 年浦东计划数
@@ -624,7 +669,8 @@
           '<td class="n"><b>' + fmt(sc.l26) + "</b></td>" +
           '<td class="n hist">' + dxTxt(sc.dx, sc.dxP25) + "</td>" +
           '<td class="n">' + dxTxt(sc.dx26, sc.dxP26) + "</td>" +
-          "<td>" + esc(DIST[sc.name] || "—") + "</td>";
+          '<td class="addr">' + esc(ADDR[sc.name] || "—") + "</td>" +
+          '<td class="dist">' + esc(DIST[sc.name] || "—") + "</td>";
         refBody.appendChild(tr);
       });
 
@@ -637,7 +683,8 @@
           '<td class="n">' + fmt(d.dq25) + "（" + fmt(d.dq25 - 50) + "）</td>" +
           '<td class="n"><b>' + fmt(d.dq26) + "（" + fmt(d.dq26 - 50) + "）</b></td>" +
           '<td class="n">' + (d.plan === null || d.plan === undefined ? "—" : d.plan) + "</td>" +
-          "<td>" + esc(DIST[d.name] || "—") + "</td>";
+          '<td class="addr">' + esc(ADDR[d.name] || "—") + "</td>" +
+          '<td class="dist">' + esc(DIST[d.name] || "—") + "</td>";
         dqBody.appendChild(tr);
       });
       function schoolByName(name) {
